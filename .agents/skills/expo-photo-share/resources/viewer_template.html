@@ -311,10 +311,26 @@
   .brand-mark.can-swap:hover .brand-avatar-swap,
   .brand-mark.can-swap:focus-visible .brand-avatar-swap { opacity: 1; }
   .brand-main {
-    font-family: var(--font-display); font-size: 15px; font-weight: 800; line-height: 1.2;
-    letter-spacing: 0.01em; color: var(--topbar-text); cursor: pointer;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px;
+    font-family: "Yuanti SC", "STYuanti-SC", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", sans-serif;
+    font-size: 18px; font-weight: 800; line-height: 1.25;
+    letter-spacing: 0.05em; color: var(--topbar-text); cursor: pointer;
+    white-space: nowrap; overflow: visible; padding-bottom: 3px;
+    position: relative; display: inline-flex; align-items: baseline;
   }
+  .brand-hl {
+    position: relative; display: inline-block; z-index: 1;
+    padding: 0 3px; margin-left: 1px;
+  }
+  .brand-hl-stroke {
+    position: absolute; left: -3px; right: -4px; bottom: -3px; height: 11px;
+    width: calc(100% + 7px); z-index: -1; pointer-events: none; overflow: visible;
+    transform: rotate(-1.4deg);
+  }
+  [data-theme="sky"] .brand-main { text-shadow: 0 1px 6px rgba(15, 52, 110, 0.28); }
+  [data-theme="sky"] .brand-hl-stroke { opacity: 0.92; filter: drop-shadow(0 2px 5px rgba(250, 204, 21, 0.42)); }
+  [data-theme="nature"] .brand-hl-stroke,
+  [data-theme="pixel"] .brand-hl-stroke { bottom: -1px; height: 13px; opacity: 0.88; }
+  [data-theme="tech"] .brand-hl-stroke { opacity: 0.92; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55)); }
 
   .topbar-actions { display: flex; align-items: center; gap: 6px; position: relative; }
   .btn {
@@ -487,6 +503,35 @@
   .folder-sticker.st-right { right: 24px; bottom: 18px; transform: rotate(8deg); }
   .folder-card:hover .folder-sticker.st-left { transform: translate(-2px, -3px) rotate(-13deg) scale(1.05); }
   .folder-card:hover .folder-sticker.st-right { transform: translate(2px, -3px) rotate(12deg) scale(1.05); }
+  .folder-sticky-tab {
+    position: absolute; right: 20px; top: 38px; width: 36px; height: 24px;
+    border-radius: 6px 6px 2px 2px; z-index: 3; pointer-events: none;
+    box-shadow: 0 3px 9px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    transform: rotate(6deg);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .folder-card:hover .folder-sticky-tab { transform: translate(2px, -5px) rotate(9deg); }
+  .folder-paperclip {
+    position: absolute; right: 24px; top: 31px; width: 22px; height: 35px;
+    z-index: 7; pointer-events: none; transform: rotate(18deg);
+    filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.28));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .folder-paperclip svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .folder-card:hover .folder-paperclip { transform: translate(2px, -4px) rotate(22deg); }
+  .folder-charms { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+  .candy-orb {
+    position: absolute; display: block;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .candy-orb svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .candy-orb.orb-a { width: 32px; height: 32px; left: -10px; top: 12px; transform: rotate(-10deg); }
+  .candy-orb.orb-b { width: 28px; height: 28px; right: -10px; top: -4px; transform: rotate(10deg); }
+  .candy-orb.orb-c { width: 24px; height: 24px; left: -7px; bottom: 16px; transform: rotate(-6deg); }
+  .folder-card:hover .candy-orb.orb-a { transform: translate(-3px, -7px) rotate(-14deg) scale(1.06); }
+  .folder-card:hover .candy-orb.orb-b { transform: translate(4px, -8px) rotate(14deg) scale(1.08); }
+  .folder-card:hover .candy-orb.orb-c { transform: translate(-4px, 2px) rotate(-12deg) scale(1.06); }
   .folder-caption { display: flex; flex-direction: column; align-items: center; gap: 3px; max-width: 240px; }
   .folder-title {
     font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.3;
@@ -1197,6 +1242,42 @@
     <clipPath id="folderFlapClip" clipPathUnits="objectBoundingBox">
       <path d="M 0,0.12 C 0,0.03 0.03,0 0.09,0 L 0.31,0 C 0.37,0 0.39,0.04 0.42,0.09 C 0.445,0.13 0.47,0.14 0.53,0.14 L 0.91,0.14 C 0.97,0.14 1,0.18 1,0.26 L 1,0.86 C 1,0.95 0.96,1 0.89,1 L 0.11,1 C 0.04,1 0,0.95 0,0.86 Z"/>
     </clipPath>
+    <linearGradient id="brandHlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.96"/>
+      <stop offset="56%" stop-color="#facc15" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="clipMetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="32%" stop-color="#cbd5e1"/>
+      <stop offset="66%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <radialGradient id="orbPeachGrad" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="48%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </radialGradient>
+    <radialGradient id="orbBlueGrad" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="52%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </radialGradient>
+    <radialGradient id="orbPinkGrad" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#fce7f3"/>
+      <stop offset="52%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </radialGradient>
+    <radialGradient id="orbMintGrad" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="52%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </radialGradient>
+    <radialGradient id="orbLavGrad" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="52%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </radialGradient>
   </defs>
 </svg>
 
@@ -2231,6 +2312,26 @@
     }
   }
 
+  const PAPERCLIP_SVG = `<svg viewBox="0 0 28 44" aria-hidden="true"><path d="M18 14V11a5 5 0 0 0-10 0v19" fill="none" stroke="rgba(51,65,85,0.42)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 30v4a6 6 0 0 0 12 0V12a4.5 4.5 0 0 0-9 0v18a2.2 2.2 0 0 0 4.4 0V16" fill="none" stroke="url(#clipMetalGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 12.2v16.5" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="1" stroke-linecap="round"/></svg>`;
+  const CHARM_PALETTES = [
+    { tab: "#fef08a", orbs: [["orbPeachGrad", "squint"], ["orbPinkGrad", "wink"], ["orbBlueGrad", "smile"]] },
+    { tab: "#bbf7d0", orbs: [["orbBlueGrad", "happy"], ["orbLavGrad", "wink"], ["orbPeachGrad", "smile"]] },
+    { tab: "#fecdd3", orbs: [["orbMintGrad", "happy"], ["orbPeachGrad", "squint"], ["orbLavGrad", "smile"]] },
+  ];
+  function renderCandyOrb(gradId, faceType) {
+    let face = "";
+    if (faceType === "squint") {
+      face = `<path d="M11 16.5l3 2-3 2M25 16.5l-3 2 3 2" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.2c1.2-1.4 3.8-1.4 5 0" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>`;
+    } else if (faceType === "wink") {
+      face = `<path d="M10.8 18c1.1-1.6 3.1-1.6 4.2 0M21 18c1.1-1.6 3.1-1.6 4.2 0" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><path d="M17.2 21.8c1.8 0 1.8 1.6.4 2 1.4.4 1.4 2-.4 2" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>`;
+    } else if (faceType === "happy") {
+      face = `<path d="M11 18.2c1-1.5 2.8-1.5 3.8 0M21.2 18.2c1-1.5 2.8-1.5 3.8 0" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/><path d="M15 22.4c1.6 1.8 4.4 1.8 6 0" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>`;
+    } else {
+      face = `<circle cx="13.2" cy="18.2" r="1.45" fill="#1e293b"/><circle cx="22.8" cy="18.2" r="1.45" fill="#1e293b"/><path d="M15 22.2c1.7 1.8 4.3 1.8 6 0" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>`;
+    }
+    return `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="url(#${gradId})"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="2.6" fill="rgba(255,255,255,0.52)" transform="rotate(-24 12.5 10.5)"/>${face}</svg>`;
+  }
+
   function renderFolders() {
     const grid = $("foldersGrid");
     if (!grid) return;
@@ -2250,6 +2351,7 @@
     const addCardHtml = `
       <button type="button" class="folder-card folder-card-add" id="btnAddFolderCard" title="获取 Skill 开场白，去 Agent 上传新一批展会照片">
         <div class="folder-visual">
+          <span class="folder-sticky-tab" style="background:#dbeafe;" aria-hidden="true"></span>
           <div class="folder-add-front">
             <svg class="folder-rim-svg" viewBox="0 0 200 122" preserveAspectRatio="none" aria-hidden="true">
               <path d="M 1,15 C 1,4 6,1 18,1 L 62,1 C 74,1 78,5 84,11 C 89,16 94,17 106,17 L 182,17 C 194,17 199,22 199,32 L 199,105 C 199,116 192,121 178,121 L 22,121 C 8,121 1,116 1,105 Z" fill="none" stroke="rgba(100,116,139,0.52)" stroke-width="1.6" stroke-dasharray="6 5"/>
@@ -2257,6 +2359,11 @@
             <div class="folder-add-plus" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </div>
+          </div>
+          <span class="folder-paperclip" aria-hidden="true">${PAPERCLIP_SVG}</span>
+          <div class="folder-charms" aria-hidden="true">
+            <span class="candy-orb orb-a">${renderCandyOrb("orbMintGrad", "happy")}</span>
+            <span class="candy-orb orb-b">${renderCandyOrb("orbPinkGrad", "smile")}</span>
           </div>
         </div>
         <div class="folder-caption">
@@ -2275,6 +2382,7 @@
       const pRight = photos[2];
       const bleedSrc = pCenter ? (pCenter.thumb_image || pCenter.processed_image) : "";
       const [stLeftKey, stRightKey] = pickFolderStickers(t, idx);
+      const cp = CHARM_PALETTES[idx % CHARM_PALETTES.length];
       const picsHtml = [
         pLeft ? `<div class="folder-pic pic-left"><img src="${pLeft.thumb_image || pLeft.processed_image}" alt=""></div>` : "",
         pCenter ? `<div class="folder-pic pic-center"><img src="${pCenter.thumb_image || pCenter.processed_image}" alt="${escapeHtml(pCenter.title)}"></div>` : "",
@@ -2284,6 +2392,7 @@
         <button type="button" class="folder-card" data-topic-id="${escapeHtml(t.id)}" title="打开「${escapeHtml(folderName)}」总览">
           <div class="folder-visual">
             <div class="folder-back-plate"></div>
+            <span class="folder-sticky-tab" style="background:${cp.tab};" aria-hidden="true"></span>
             <div class="folder-photos">${picsHtml}</div>
             <div class="folder-front">
               ${bleedSrc ? `<img class="folder-bleed-img" src="${bleedSrc}" alt="">` : ""}
@@ -2296,6 +2405,12 @@
             <div class="folder-stickers" aria-hidden="true">
               <span class="folder-sticker st-left">${FOLDER_STICKERS[stLeftKey] || ""}</span>
               <span class="folder-sticker st-right">${FOLDER_STICKERS[stRightKey] || ""}</span>
+            </div>
+            <span class="folder-paperclip" aria-hidden="true">${PAPERCLIP_SVG}</span>
+            <div class="folder-charms" aria-hidden="true">
+              <span class="candy-orb orb-a">${renderCandyOrb(cp.orbs[0][0], cp.orbs[0][1])}</span>
+              <span class="candy-orb orb-b">${renderCandyOrb(cp.orbs[1][0], cp.orbs[1][1])}</span>
+              <span class="candy-orb orb-c">${renderCandyOrb(cp.orbs[2][0], cp.orbs[2][1])}</span>
             </div>
           </div>
           <div class="folder-caption">
@@ -2359,11 +2474,22 @@
     else switchView("carousel");
   }
 
+  function formatBrandHtml(name) {
+    const stroke = `<svg class="brand-hl-stroke" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3,11 C30,7 82,6 117,9 L114,15 C78,13 28,14 1,16 Z" fill="url(#brandHlGrad)"/><path d="M10,14 C38,12 86,11 112,13" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
+    const idx = name.indexOf("划重点");
+    if (idx >= 0) {
+      const before = escapeHtml(name.slice(0, idx));
+      const after = escapeHtml(name.slice(idx + 3));
+      return `${before}<span class="brand-hl">划重点${stroke}</span>${after}`;
+    }
+    return `<span class="brand-hl">${escapeHtml(name)}${stroke}</span>`;
+  }
+
   function renderHeader() {
     const brandName = state.brand_name || "高老师划重点";
     const topicName = state.expo_name || "展会照片赋能分享";
     document.title = brandName + " · " + topicName;
-    if ($("brandMainTitle")) $("brandMainTitle").textContent = brandName;
+    if ($("brandMainTitle")) $("brandMainTitle").innerHTML = formatBrandHtml(brandName);
     if (state.nature_bg && $("natureBgImg")) $("natureBgImg").src = state.nature_bg;
     applyTheme(state.theme || "sky", state.tech_color || "purple");
     syncPresenterAvatar();
