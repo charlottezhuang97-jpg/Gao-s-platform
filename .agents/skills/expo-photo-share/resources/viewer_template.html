@@ -347,6 +347,11 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
   }
   .btn-primary:hover { background: var(--btn-primary-hover); color: var(--btn-primary-text); transform: translateY(-0.5px); }
+  #btnExportHtml {
+    background: #111318; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  }
+  #btnExportHtml:hover { background: #1e222b; color: #ffffff; transform: translateY(-0.5px); }
   .btn-icon { width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 50%; font-size: 16px; }
   .btn-sm { height: 26px; padding: 0 10px; font-size: 11.5px; }
   .panel-body .btn-glass { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
@@ -486,22 +491,6 @@
   .cf-stage.is-shelf .cf-card:not(.is-expanded) .cf-card-bar { display: none; }
   .cf-stage.is-shelf .cf-card:not(.is-expanded) .cf-card-hint { display: none; }
   .cf-stage.is-shelf .cf-card:not(.is-active):hover { filter: brightness(1.06) !important; }
-  .cf-iso-plus {
-    display: none; position: absolute; top: -44px; left: 50%;
-    transform: translateX(-50%) skewY(-22deg) scaleX(1.3158);
-    width: 32px; height: 32px; border-radius: 50%; padding: 0;
-    background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(15, 23, 42, 0.55);
-    color: #0f172a; line-height: 0;
-    align-items: center; justify-content: center;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
-    pointer-events: none; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-  }
-  .cf-iso-plus svg { display: block; flex-shrink: 0; }
-  .cf-stage.is-shelf .cf-card.is-active:not(.is-expanded) .cf-iso-plus { display: flex; }
-  .cf-stage.is-shelf .cf-card.is-active:not(.is-expanded):hover .cf-iso-plus {
-    background: var(--accent-solid); color: #fff; border-color: var(--accent-solid);
-    transform: translateX(-50%) skewY(-22deg) scaleX(1.3158) scale(1.1);
-  }
 
   /* Contact-sheet Grid Overview (全览) */
   .cf-stage.is-grid {
@@ -992,9 +981,9 @@
   </div>
 
   <nav class="seg-nav" aria-label="视图切换">
-    <button class="seg-nav-btn active" data-view="carousel">播放</button>
+    <button class="seg-nav-btn active" data-view="overview">总览</button>
+    <button class="seg-nav-btn" data-view="carousel">播放</button>
     <button class="seg-nav-btn" data-view="focus">精讲</button>
-    <button class="seg-nav-btn" data-view="overview">总览</button>
   </nav>
 
   <div class="topbar-actions">
@@ -1068,7 +1057,7 @@
 
 <main class="main">
   <!-- VIEW 1 (DEFAULT): High Screen-Ratio 3D Coverflow -->
-  <section class="view carousel-view active" id="viewCarousel">
+  <section class="view carousel-view" id="viewCarousel">
     <div class="cf-stage" id="cfStage"></div>
 
     <div class="cf-bottom">
@@ -1287,7 +1276,7 @@
   </section>
 
   <!-- VIEW 3: Unified Overview -->
-  <section class="view overview-view" id="viewOverview">
+  <section class="view overview-view active" id="viewOverview">
     <div class="ov-wrap">
       <div class="ov-hero">
         <div class="ov-hero-left">
@@ -1416,7 +1405,7 @@
     }
   } catch (e) {}
 
-  let currentView = "carousel";
+  let currentView = "overview";
   let playbackLayout = ["front", "side", "grid"].includes(state.playback_layout) ? state.playback_layout : "front";
   let sideExpanded = false;
   let currentPanelTab = "points";
@@ -1736,7 +1725,6 @@
       const spineTxt = `${String(idx + 1).padStart(2, "0")} · ${p.title}`;
       return `
       <div class="cf-card" data-cf-idx="${idx}">
-        <div class="cf-iso-plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
         <div class="cf-spine cf-spine-left" style="background:${sp.bg};color:${sp.fg};"><span>${escapeHtml(spineTxt)}</span></div>
         <div class="cf-spine cf-spine-right" style="background:${sp.bg};color:${sp.fg};"><span>${escapeHtml(spineTxt)}</span></div>
         <div class="cf-card-media">
@@ -2681,7 +2669,7 @@
 
   renderHeader();
   buildCarouselCards();
-  switchView("carousel");
+  switchView("overview");
 })();
 </script>
 </body>
