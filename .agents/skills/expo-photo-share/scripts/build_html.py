@@ -196,6 +196,7 @@ def main() -> None:
     payload = {
         "schema_version": 3,
         "export_version": str(int(time.time() * 1000)),
+        "brand_name": manifest.get("brand_name", "高老师的阶梯教室"),
         "expo_name": manifest.get("expo_name", "展会照片赋能分享"),
         "expo_date": manifest.get("expo_date", ""),
         "location": manifest.get("location", ""),
