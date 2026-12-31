@@ -38,7 +38,7 @@
 | `expo_date` | string | 否 | 日期字符串，展示在顶栏徽章 |
 | `location` | string | 否 | 展会地点 |
 | `collector` | string | 否 | 采集人/团队 |
-| `default_theme` | string | 否 | 初始皮肤：`sky`（晴空流云，默认）/ `nature`（林间微光）/ `pixel`（点阵浮光）/ `tech`（极光幻影） |
+| `default_theme` | string | 否 | 初始皮肤：`sky`（晴空流云，默认）/ `nature`（自然风光）/ `pixel`（点阵浮光）/ `tech`（极光幻影） |
 | `default_tech_color` | string | 否 | 极光幻影炫彩配色：`blue` / `purple`（默认）/ `orange` / `red` / `green` |
 | `presenter_avatar` | string | 否 | 可选默认数字人讲解形象图片路径（或 data URL），打包时自动缩放内嵌 |
 | `default_avatar_style` | string | 否 | 当配置了多款头像 `presenter_avatars` 时的默认样式 ID |
