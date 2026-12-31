@@ -36,6 +36,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---: | :--- |
+| `topic_id` | string | 否 | 主题文件夹唯一标识（用于 `build_html.py --append-to` 多主题合并时原位更新；留空时按 `folder_name` 自动生成） |
 | `expo_name` | string | 是 | 展会标题，也用于生成 `localStorage` 键名与导出文件名 |
 | `folder_name` | string | 否 | 主题文件夹首页展示名称（如 `示例数据`）；留空时回退至 `expo_name` |
 | `expo_date` | string | 否 | 日期字符串，展示在总览统计行 |

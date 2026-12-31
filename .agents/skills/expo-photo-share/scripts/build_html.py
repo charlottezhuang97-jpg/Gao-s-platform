@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 
 TEMPLATE_PLACEHOLDER = "<!--__EXPO_DATA_JSON__-->"
 
@@ -26,6 +28,49 @@ def safe_json_for_script(obj: Any) -> str:
     """Serialize JSON safely for inline <script> embedding (prevents </script> injection)."""
     raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
     return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def extract_existing_payload(html_path: Path) -> Optional[Dict[str, Any]]:
+    """Extract embedded #expo-data JSON payload from an existing standalone HTML file."""
+    if not html_path.exists():
+        return None
+    text = html_path.read_text(encoding="utf-8")
+    m = re.search(r'<script\s+id="expo-data"\s+type="application/json">(.*?)</script>', text, re.S)
+    if not m:
+        return None
+    raw = m.group(1).replace("<\\/", "</").replace("\\u2028", "\u2028").replace("\\u2029", "\u2029")
+    return json.loads(raw)
+
+
+def make_topic_id(manifest: Dict[str, Any], folder_name: str) -> str:
+    """Generate a stable topic ID for upsert/merge across builds."""
+    explicit = (manifest.get("topic_id") or "").strip()
+    if explicit:
+        return explicit
+    seed = (folder_name or manifest.get("expo_name") or "default").strip()
+    digest = hashlib.md5(seed.encode("utf-8")).hexdigest()[:8]
+    return f"topic_{digest}"
+
+
+def migrate_legacy_topic(existing: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert a v3 flat payload into a single topic entry."""
+    fname = (existing.get("folder_name") or "").strip() or existing.get("expo_name", "示例数据")
+    return {
+        "id": make_topic_id(existing, fname),
+        "folder_name": fname,
+        "expo_name": existing.get("expo_name", fname),
+        "expo_date": existing.get("expo_date", ""),
+        "updated_at": existing.get("updated_at") or existing.get("expo_date") or time.strftime("%Y-%m-%d %H:%M"),
+        "location": existing.get("location", ""),
+        "collector": existing.get("collector", ""),
+        "summary_headline": existing.get("summary_headline", ""),
+        "intro_narration": existing.get("intro_narration", ""),
+        "intro_audio_url": existing.get("intro_audio_url", ""),
+        "categories": existing.get("categories", []),
+        "stats": existing.get("stats", {}),
+        "executive_insights": existing.get("executive_insights", []),
+        "photos": existing.get("photos", []),
+    }
 
 
 def encode_avatar_source(raw_src: str, manifest_parent: Path) -> str:
@@ -63,6 +108,7 @@ def main() -> None:
     parser.add_argument("--processed-dir", required=True, help="Directory produced by process_photos.py")
     parser.add_argument("--audio-dir", default=None, help="Optional directory produced by generate_audio.py")
     parser.add_argument("--template", default=str(default_template), help="Path to viewer_template.html")
+    parser.add_argument("--append-to", default=None, help="Existing standalone HTML to append/upsert this topic into")
     parser.add_argument("--output", required=True, help="Output standalone HTML path")
     args = parser.parse_args()
 
@@ -192,23 +238,18 @@ def main() -> None:
         nature_bg_url = encode_data_url(nature_bg_path, "image/jpeg")
 
     categories = manifest.get("categories") or sorted({p["category"] for p in photos_out})
+    folder_name = (manifest.get("folder_name") or "").strip() or manifest.get("expo_name", "展会照片赋能分享")
+    updated_at = (manifest.get("updated_at") or "").strip() or time.strftime("%Y-%m-%d %H:%M")
+    topic_id = make_topic_id(manifest, folder_name)
 
-    payload = {
-        "schema_version": 3,
-        "export_version": str(int(time.time() * 1000)),
-        "brand_name": manifest.get("brand_name", "高老师的阶梯教室"),
-        "folder_name": manifest.get("folder_name", ""),
-        "expo_name": manifest.get("expo_name", "展会照片赋能分享"),
+    new_topic: Dict[str, Any] = {
+        "id": topic_id,
+        "folder_name": folder_name,
+        "expo_name": manifest.get("expo_name", folder_name),
         "expo_date": manifest.get("expo_date", ""),
-        "updated_at": manifest.get("updated_at") or time.strftime("%Y-%m-%d %H:%M"),
+        "updated_at": updated_at,
         "location": manifest.get("location", ""),
         "collector": manifest.get("collector", ""),
-        "theme": manifest.get("default_theme", "sky"),
-        "tech_color": manifest.get("default_tech_color", "purple"),
-        "presenter_avatar": presenter_avatar_url,
-        "presenter_avatars": avatars_out,
-        "avatar_style": active_avatar_style,
-        "nature_bg": nature_bg_url,
         "summary_headline": manifest.get("summary_headline", ""),
         "intro_narration": manifest.get("intro_narration", ""),
         "intro_audio_url": intro_audio_url,
@@ -225,6 +266,47 @@ def main() -> None:
         "photos": photos_out,
     }
 
+    existing_payload: Optional[Dict[str, Any]] = None
+    if args.append_to:
+        append_path = Path(args.append_to).resolve()
+        if append_path.exists():
+            existing_payload = extract_existing_payload(append_path)
+            if existing_payload is None:
+                sys.exit(f"ERROR: Could not extract #expo-data JSON from --append-to file: {append_path}")
+
+    topics_list: List[Dict[str, Any]] = []
+    if existing_payload:
+        if isinstance(existing_payload.get("topics"), list) and existing_payload["topics"]:
+            topics_list = list(existing_payload["topics"])
+        else:
+            topics_list = [migrate_legacy_topic(existing_payload)]
+
+        replaced = False
+        for i, t in enumerate(topics_list):
+            if t.get("id") == topic_id or (folder_name and (t.get("folder_name") or "").strip() == folder_name):
+                topics_list[i] = new_topic
+                replaced = True
+                break
+        if not replaced:
+            topics_list.append(new_topic)
+    else:
+        topics_list = [new_topic]
+
+    base = existing_payload or {}
+    payload = {
+        "schema_version": 4,
+        "export_version": str(int(time.time() * 1000)),
+        "brand_name": manifest.get("brand_name") or base.get("brand_name") or "高老师的阶梯教室",
+        "theme": manifest.get("default_theme") or base.get("theme") or "sky",
+        "tech_color": manifest.get("default_tech_color") or base.get("tech_color") or "purple",
+        "presenter_avatar": presenter_avatar_url or base.get("presenter_avatar") or "",
+        "presenter_avatars": avatars_out if avatars_out else (base.get("presenter_avatars") or []),
+        "avatar_style": active_avatar_style or base.get("avatar_style") or "",
+        "nature_bg": nature_bg_url or base.get("nature_bg") or "",
+        "active_topic_id": topic_id,
+        "topics": topics_list,
+    }
+
     template_html = template_path.read_text(encoding="utf-8")
     if TEMPLATE_PLACEHOLDER not in template_html:
         sys.exit(f"ERROR: Placeholder {TEMPLATE_PLACEHOLDER} not found in {template_path}")
@@ -239,7 +321,8 @@ def main() -> None:
     size_str = f"{size_bytes / (1024 * 1024):.2f} MB" if size_bytes >= 1024 * 1024 else f"{size_bytes / 1024:.1f} KB"
     print(f"Built standalone HTML: {output_path} ({size_str})")
     print(
-        f"  Photos: {len(photos_out)} | Rectified: {rectified_count} | "
+        f"  Topics: {len(topics_list)} | Current topic: {folder_name} ({topic_id}) | "
+        f"Photos: {len(photos_out)} | Rectified: {rectified_count} | "
         f"Heads removed: {heads_removed_count} | Redesigned: {redesigned_count} | "
         f"Voice segments: {voice_segment_count} | Embedded audio clips: {embedded_audio_count}"
     )
