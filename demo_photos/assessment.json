@@ -1,0 +1,86 @@
+{
+  "input_dir": "/Users/zhuangzhiyi/Desktop/展会照片分享/demo_photos/raw",
+  "total_photos": 5,
+  "sharp_count": 5,
+  "soft_count": 0,
+  "blurry_count": 0,
+  "duplicate_groups": 0,
+  "recommended_keep_count": 5,
+  "photos": [
+    {
+      "filename": "01_端侧AI推理成本趋势_主论坛PPT.jpg",
+      "size": [
+        1400,
+        960
+      ],
+      "aspect_ratio": 1.458,
+      "sharpness_score": 51.04,
+      "blur_flag": "sharp",
+      "brightness": 126.7,
+      "exposure_flag": "normal",
+      "dhash": "01032b0d0c0d0101",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "02_竞品X3核心参数对比展板.jpg",
+      "size": [
+        1400,
+        960
+      ],
+      "aspect_ratio": 1.458,
+      "sharpness_score": 51.66,
+      "blur_flag": "sharp",
+      "brightness": 193.0,
+      "exposure_flag": "normal",
+      "dhash": "80c4fc0f232b7d7c",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "03_具身智能四层技术架构海报.jpg",
+      "size": [
+        1120,
+        1280
+      ],
+      "aspect_ratio": 0.875,
+      "sharpness_score": 54.13,
+      "blur_flag": "sharp",
+      "brightness": 190.9,
+      "exposure_flag": "normal",
+      "dhash": "d0fc676363232369",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "04_圆桌论坛金句_出海定价与合规策略.jpg",
+      "size": [
+        1400,
+        960
+      ],
+      "aspect_ratio": 1.458,
+      "sharpness_score": 45.79,
+      "blur_flag": "sharp",
+      "brightness": 33.7,
+      "exposure_flag": "dark",
+      "dhash": "690d363637174a8a",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "05_新品现场实测看板_能耗与良率.jpg",
+      "size": [
+        1400,
+        960
+      ],
+      "aspect_ratio": 1.458,
+      "sharpness_score": 45.79,
+      "blur_flag": "sharp",
+      "brightness": 203.5,
+      "exposure_flag": "normal",
+      "dhash": "7ee8850707033f7e",
+      "duplicate_group": null,
+      "recommended_keep": true
+    }
+  ]
+}

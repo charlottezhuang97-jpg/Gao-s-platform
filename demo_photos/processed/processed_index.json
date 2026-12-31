@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-31T13:04:53",
+  "items": {
+    "p01": {
+      "id": "p01",
+      "processed_file": "p01_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "p01_original.jpg",
+      "thumb_file": "p01_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1298,
+        727
+      ],
+      "original_size": [
+        1100,
+        754
+      ],
+      "badges": {
+        "rectified": true,
+        "heads_removed": true,
+        "cropped": false,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "p02": {
+      "id": "p02",
+      "processed_file": "p02_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "p02_original.jpg",
+      "thumb_file": "p02_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1274,
+        847
+      ],
+      "original_size": [
+        1100,
+        754
+      ],
+      "badges": {
+        "rectified": true,
+        "heads_removed": true,
+        "cropped": false,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "p03": {
+      "id": "p03",
+      "processed_file": "p03_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "p03_original.jpg",
+      "thumb_file": "p03_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        954,
+        1274
+      ],
+      "original_size": [
+        962,
+        1100
+      ],
+      "badges": {
+        "rectified": true,
+        "heads_removed": true,
+        "cropped": false,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "p04": {
+      "id": "p04",
+      "processed_file": "p04_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "p04_original.jpg",
+      "thumb_file": "p04_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1274,
+        714
+      ],
+      "original_size": [
+        1100,
+        754
+      ],
+      "badges": {
+        "rectified": true,
+        "heads_removed": true,
+        "cropped": false,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "p05": {
+      "id": "p05",
+      "processed_file": "p05_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "p05_original.jpg",
+      "thumb_file": "p05_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1274,
+        714
+      ],
+      "original_size": [
+        1100,
+        754
+      ],
+      "badges": {
+        "rectified": true,
+        "heads_removed": false,
+        "cropped": false,
+        "enhanced": true,
+        "redesigned": false
+      }
+    }
+  }
+}
