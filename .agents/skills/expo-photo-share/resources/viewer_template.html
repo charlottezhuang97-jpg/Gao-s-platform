@@ -1209,7 +1209,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
         </span>
       </button>
-      <div class="brand-main" id="brandMainTitle" title="点击返回主题文件夹">高老师的阶梯教室</div>
+      <div class="brand-main" id="brandMainTitle" title="点击返回主题文件夹">高老师划重点</div>
     </div>
     <button type="button" class="btn btn-glass topbar-back-btn" id="btnBackFromPlay" title="返回总览">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
@@ -1631,7 +1631,7 @@
     </div>
     <div class="modal-body">
       <div class="form-hint">
-        本页为纯离线单文件总库，无法直接运行 AI 修图与白板重绘。请复制下方 <strong>Skill 开场白</strong>，到你的 Agent（Codex / DeepSeek / Gemini）中粘贴并上传新照片，Agent 会自动创建主题文件夹并归档到同一总库（<strong id="archiveFileLabel">高老师的阶梯教室.html</strong>）。
+        本页为纯离线单文件总库，无法直接运行 AI 修图与白板重绘。请复制下方 <strong>Skill 开场白</strong>，到你的 Agent（Codex / DeepSeek / Gemini）中粘贴并上传新照片，Agent 会自动创建主题文件夹并归档到同一总库（<strong id="archiveFileLabel">高老师划重点.html</strong>）。
       </div>
       <div class="form-group">
         <label for="newFolderTopicInput">新展会主题名称（选填，将自动填入开场白）</label>
@@ -1730,8 +1730,8 @@
     return {
       schema_version: 4,
       export_version: String(src.export_version || "0"),
-      archive_file: src.archive_file || "高老师的阶梯教室.html",
-      brand_name: src.brand_name || "高老师的阶梯教室",
+      archive_file: src.archive_file || "高老师划重点.html",
+      brand_name: src.brand_name || "高老师划重点",
       theme: src.theme || "sky",
       tech_color: src.tech_color || "purple",
       playback_layout: src.playback_layout || "front",
@@ -1803,7 +1803,7 @@
     return {
       schema_version: 4,
       export_version: String(state.export_version || Date.now()),
-      archive_file: state.archive_file || "高老师的阶梯教室.html",
+      archive_file: state.archive_file || "高老师划重点.html",
       brand_name: state.brand_name,
       theme: state.theme,
       tech_color: state.tech_color,
@@ -2144,7 +2144,7 @@
     imgHistory = {};
     if ($("ovSearch")) $("ovSearch").value = "";
     if ($("ocrSearchInput")) $("ocrSearchInput").value = "";
-    document.title = (state.brand_name || "高老师的阶梯教室") + " · " + (state.expo_name || "展会照片赋能分享");
+    document.title = (state.brand_name || "高老师划重点") + " · " + (state.expo_name || "展会照片赋能分享");
     buildCarouselCards();
     buildProgressNodes();
     switchView("overview");
@@ -2185,7 +2185,7 @@
   function buildAgentOpeningPrompt() {
     const inp = $("newFolderTopicInput");
     const topic = (inp && inp.value ? inp.value.trim() : "") || "【填写本次展会主题】";
-    const archiveFile = state.archive_file || "高老师的阶梯教室.html";
+    const archiveFile = state.archive_file || "高老师划重点.html";
     if (newFolderPromptMode === "fast") {
       return `用 expo-photo-share skill 直接整理我上传的这批展会照片，主题为「${topic}」：跳过确认自动完成双轨精修与白板重绘，在 topics/ 下自动建档并追加为新主题文件夹归档到同一总库 ${archiveFile} 中。`;
     }
@@ -2200,7 +2200,7 @@
   function openNewFolderModal() {
     closeTopPopovers();
     const lbl = $("archiveFileLabel");
-    if (lbl) lbl.textContent = state.archive_file || "高老师的阶梯教室.html";
+    if (lbl) lbl.textContent = state.archive_file || "高老师划重点.html";
     refreshNewFolderPrompt();
     $("newFolderModal").classList.add("active");
     setTimeout(() => { if ($("newFolderTopicInput")) $("newFolderTopicInput").focus(); }, 40);
@@ -2353,7 +2353,7 @@
   }
 
   function renderHeader() {
-    const brandName = state.brand_name || "高老师的阶梯教室";
+    const brandName = state.brand_name || "高老师划重点";
     const topicName = state.expo_name || "展会照片赋能分享";
     document.title = brandName + " · " + topicName;
     if ($("brandMainTitle")) $("brandMainTitle").textContent = brandName;
@@ -3221,7 +3221,7 @@
         state.expo_name = next;
         activeTopic().expo_name = next;
         titleEl.textContent = next;
-        document.title = (state.brand_name || "高老师的阶梯教室") + " · " + next;
+        document.title = (state.brand_name || "高老师划重点") + " · " + next;
         saveState();
         toast("✓ 标题已更新");
       } else {

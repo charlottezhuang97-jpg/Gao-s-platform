@@ -303,7 +303,7 @@ def main() -> None:
         "schema_version": 4,
         "export_version": str(int(time.time() * 1000)),
         "archive_file": output_path.name,
-        "brand_name": manifest.get("brand_name") or base.get("brand_name") or "高老师的阶梯教室",
+        "brand_name": manifest.get("brand_name") or base.get("brand_name") or "高老师划重点",
         "theme": manifest.get("default_theme") or base.get("theme") or "sky",
         "tech_color": manifest.get("default_tech_color") or base.get("tech_color") or "purple",
         "presenter_avatar": presenter_avatar_url or base.get("presenter_avatar") or "",
