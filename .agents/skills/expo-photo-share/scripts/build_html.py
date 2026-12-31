@@ -59,6 +59,7 @@ def migrate_legacy_topic(existing: Dict[str, Any]) -> Dict[str, Any]:
         "id": make_topic_id(existing, fname),
         "folder_name": fname,
         "folder_stickers": existing.get("folder_stickers") or [],
+        "topic_cover_image": existing.get("topic_cover_image") or "",
         "expo_name": existing.get("expo_name", fname),
         "expo_date": existing.get("expo_date", ""),
         "updated_at": existing.get("updated_at") or existing.get("expo_date") or time.strftime("%Y-%m-%d %H:%M"),
@@ -238,6 +239,13 @@ def main() -> None:
     if nature_bg_path.exists():
         nature_bg_url = encode_data_url(nature_bg_path, "image/jpeg")
 
+    paper_bg_url = ""
+    paper_bg_path = template_path.parent / "paper_bg.jpg"
+    if paper_bg_path.exists():
+        paper_bg_url = encode_data_url(paper_bg_path, "image/jpeg")
+
+    topic_cover_url = encode_avatar_source(manifest.get("topic_cover_image") or "", manifest_path.parent)
+
     categories = manifest.get("categories") or sorted({p["category"] for p in photos_out})
     folder_name = (manifest.get("folder_name") or "").strip() or manifest.get("expo_name", "展会照片赋能分享")
     updated_at = (manifest.get("updated_at") or "").strip() or time.strftime("%Y-%m-%d %H:%M")
@@ -247,6 +255,7 @@ def main() -> None:
         "id": topic_id,
         "folder_name": folder_name,
         "folder_stickers": manifest.get("folder_stickers") or [],
+        "topic_cover_image": topic_cover_url,
         "expo_name": manifest.get("expo_name", folder_name),
         "expo_date": manifest.get("expo_date", ""),
         "updated_at": updated_at,
@@ -310,6 +319,7 @@ def main() -> None:
         "presenter_avatars": avatars_out if avatars_out else (base.get("presenter_avatars") or []),
         "avatar_style": active_avatar_style or base.get("avatar_style") or "",
         "nature_bg": nature_bg_url or base.get("nature_bg") or "",
+        "paper_bg": paper_bg_url or base.get("paper_bg") or "",
         "active_topic_id": topic_id,
         "topics": topics_list,
     }

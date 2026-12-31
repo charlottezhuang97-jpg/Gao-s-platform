@@ -37,6 +37,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---: | :--- |
 | `topic_id` | string | 否 | 主题文件夹唯一标识（用于 `build_html.py --append-to` 多主题合并时原位更新；留空时按 `folder_name` 自动生成） |
+| `topic_cover_image` | string | 推荐 | 总览首卡左侧 **3D 磨砂炫彩玻璃主题封面图**路径（如 `topic_cover.jpg`，1:1 正方形、无文字）；替代领导头像展示 |
 | `expo_name` | string | 是 | 展会标题，也用于生成 `localStorage` 键名与导出文件名 |
 | `folder_name` | string | 否 | 主题文件夹首页展示名称（如 `示例数据`）；留空时回退至 `expo_name` |
 | `folder_stickers` | string[] | 否 | 可选文件夹正面 2 枚装饰贴纸 ID（留空时按主题关键词自动匹配）；可选值：`stamp-ai`、`stamp-compute`、`stamp-expo`、`stamp-cloud`、`diecut-chip`、`diecut-server`、`diecut-chart`、`diecut-globe` |
@@ -44,7 +45,7 @@
 | `updated_at` | string | 否 | 修改时间（`YYYY-MM-DD HH:mm`），打包或本机编辑保存时自动更新 |
 | `location` | string | 否 | 展会地点 |
 | `collector` | string | 否 | 采集人/团队 |
-| `default_theme` | string | 否 | 初始皮肤：`sky`（晴空流云，默认）/ `nature`（自然风光）/ `pixel`（点阵浮光）/ `tech`（极光幻影） |
+| `default_theme` | string | 否 | 初始皮肤：`sky`（晴空流云，默认）/ `nature`（科技亲和）/ `pixel`（讲义素笺）/ `tech`（极光幻影） |
 | `default_tech_color` | string | 否 | 极光幻影炫彩配色：`blue` / `purple`（默认）/ `orange` / `green` |
 | `presenter_avatar` | string | 否 | 可选默认数字人讲解形象图片路径（或 data URL），打包时自动缩放内嵌 |
 | `default_avatar_style` | string | 否 | 当配置了多款头像 `presenter_avatars` 时的默认样式 ID |
