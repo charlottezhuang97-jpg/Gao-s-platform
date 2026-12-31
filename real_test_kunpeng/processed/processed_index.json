@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-31T14:01:42",
+  "items": {
+    "k01": {
+      "id": "k01",
+      "processed_file": "k01_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "k01_original.jpg",
+      "thumb_file": "k01_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1107,
+        634
+      ],
+      "original_size": [
+        1100,
+        620
+      ],
+      "badges": {
+        "rectified": false,
+        "heads_removed": true,
+        "cropped": true,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "k02": {
+      "id": "k02",
+      "processed_file": "k02_processed.jpg",
+      "processed_mime": "image/jpeg",
+      "original_file": "k02_original.jpg",
+      "thumb_file": "k02_thumb.jpg",
+      "thumb_mime": "image/jpeg",
+      "processed_size": [
+        1118,
+        707
+      ],
+      "original_size": [
+        1100,
+        698
+      ],
+      "badges": {
+        "rectified": false,
+        "heads_removed": true,
+        "cropped": true,
+        "enhanced": true,
+        "redesigned": false
+      }
+    },
+    "k03": {
+      "id": "k03",
+      "processed_file": "k03_processed.svg",
+      "processed_mime": "image/svg+xml",
+      "original_file": "k03_original.jpg",
+      "thumb_file": "k03_processed.svg",
+      "thumb_mime": "image/svg+xml",
+      "processed_size": [
+        1600,
+        900
+      ],
+      "original_size": [
+        1100,
+        679
+      ],
+      "badges": {
+        "rectified": false,
+        "heads_removed": false,
+        "cropped": false,
+        "enhanced": false,
+        "redesigned": true
+      }
+    },
+    "k04": {
+      "id": "k04",
+      "processed_file": "k04_processed.svg",
+      "processed_mime": "image/svg+xml",
+      "original_file": "k04_original.jpg",
+      "thumb_file": "k04_processed.svg",
+      "thumb_mime": "image/svg+xml",
+      "processed_size": [
+        1600,
+        900
+      ],
+      "original_size": [
+        882,
+        654
+      ],
+      "badges": {
+        "rectified": false,
+        "heads_removed": false,
+        "cropped": false,
+        "enhanced": false,
+        "redesigned": true
+      }
+    }
+  }
+}

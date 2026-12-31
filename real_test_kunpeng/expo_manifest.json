@@ -1,0 +1,225 @@
+{
+  "expo_name": "鲲鹏计算生态峰会 · 现场照片赋能分享（实测版）",
+  "expo_date": "2026-12-31",
+  "location": "鲲鹏峰会公开素材实测",
+  "collector": "expo-photo-share 实测验证",
+  "default_theme": "sky",
+  "default_tech_color": "purple",
+  "presenter_avatar": "../leader_digital_human_sketch.png",
+  "default_avatar_style": "sketch",
+  "presenter_avatars": [
+    {
+      "id": "sketch",
+      "label": "简笔画",
+      "path": "../leader_digital_human_sketch.png"
+    },
+    {
+      "id": "risograph",
+      "label": "粒感插画",
+      "path": "../leader_digital_human.png"
+    }
+  ],
+  "summary_headline": "鲲鹏正从硬件算力走向 DevKit AI 全流程智能开发与行业超节点联创：国密透明加密损耗仅 4%*，风控超节点实测时延降低 50%、并发上限提升 80%。",
+  "intro_narration": "大家好，欢迎快速浏览这场鲲鹏峰会的 4 张核心现场图。这次我们用双轨制处理：前两张开场与生态伙伴墙保留真实照片，清理了边缘悬浮按钮；后两张大角度斜拍、小字模糊但干货密集的工具链与联创路线图，则直接重绘成了统一的讲解白板高清图。核心看三件事：第一，DevKit AI 用自然语言和三大 Agent 贯通迁移、开发、调优全流程；第二，国泰海通清算系统实现 0 改造内生国密，损耗仅 4%；第三，TaiShan 950 超节点将风控时延砍半、并发提升 80%。",
+  "categories": [
+    "主论坛开场",
+    "生态合作",
+    "AI 工具链",
+    "金融标杆案例"
+  ],
+  "executive_insights": [
+    {
+      "title": "DevKit AI：从工具辅助升级为 Agent 自动执行",
+      "detail": "迁移、开发、调优三大 Agent 协同 7 阶段研发流水线，自然语言即可触发多架构代码/SQL 生成、UT 自动生成与鲲鹏亲和编译调优。",
+      "photo_ids": [
+        "k03"
+      ]
+    },
+    {
+      "title": "金融核心系统标杆数据可量化、可引用",
+      "detail": "国泰海通与鲲鹏联创覆盖隐私计算、清算透明加密（性能损耗仅 4%*）与风控超节点（时延 -50%、并发 +80%）。",
+      "photo_ids": [
+        "k04"
+      ]
+    },
+    {
+      "title": "基础软件与整机生态持续扩容",
+      "detail": "主论坛定调「突破·共进」，伙伴墙涵盖软通、麒麟信安、Turbolinux、美亚国云、SuperMap、神州鲲泰、宝德、清华同方等。",
+      "photo_ids": [
+        "k01",
+        "k02"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "id": "k01",
+      "filename": "raw/01_鲲鹏主论坛开场_突破共进.jpg",
+      "title": "主论坛开场 · 突破共进 鲲鹏引领算力新征途",
+      "category": "主论坛开场",
+      "booth_or_speaker": "华为鲲鹏计算业务总裁 · 李义（Li Yi）",
+      "shot_note": "画面端正、主标题清晰；已本地清理右上角 4 个截图悬浮按钮与左下角图标。",
+      "tags": [
+        "鲲鹏",
+        "主论坛",
+        "开场主题"
+      ],
+      "takeaways": [
+        "峰会核心主题为「突破·共进 鲲鹏引领算力新征途」（Innovation and Collaboration: Kunpeng Pioneers the New Era of Computing）。",
+        "由华为鲲鹏计算业务总裁李义开场，定调创新与生态协同两条主线。"
+      ],
+      "action_items": [
+        "对外分享材料可统一复用「创新协同 + 行业落地」的叙事主线。"
+      ],
+      "ocr_text": "Innovation and Collaboration: Kunpeng Pioneers the New Era of Computing\n突破 · 共进 鲲鹏引领算力新征途\nLi Yi 李义\nPresident, Kunpeng Computing Business, Huawei 华为鲲鹏计算业务总裁",
+      "voice_segments": [
+        {
+          "id": "k01_s1",
+          "label": "开场定调",
+          "text": "这张是主论坛开场页，主题非常直接：突破、共进，鲲鹏引领算力新征途，由华为鲲鹏计算业务总裁李义主讲。"
+        },
+        {
+          "id": "k01_s2",
+          "label": "核心信号",
+          "text": "整场发布的核心关键词只有两个：一是技术突破，二是生态共进，后面所有的工具链和金融联创案例都是围绕这两个词展开的。"
+        }
+      ],
+      "processing": {
+        "crop": [0.0, 0.0, 0.985, 1.0],
+        "erase_regions": [
+          { "type": "rect", "x1": 0.67, "y1": 0.03, "x2": 0.985, "y2": 0.175, "space": "raw" },
+          { "type": "rect", "x1": 0.0, "y1": 0.925, "x2": 0.095, "y2": 1.0, "space": "raw" }
+        ],
+        "enhance": true
+      }
+    },
+    {
+      "id": "k02",
+      "filename": "raw/02_鲲鹏生态合作伙伴.jpg",
+      "title": "鲲鹏生态合作伙伴墙 · 基础软件与整机",
+      "category": "生态合作",
+      "booth_or_speaker": "鲲鹏开发者生态演讲现场",
+      "shot_note": "裁剪右侧滚动条与顶部白边，清理左下图标；右上角半透明按钮紧压「基础软件合作伙伴」文字，为避免涂糊文字已刻意保留原文字。",
+      "tags": [
+        "生态伙伴",
+        "基础软件",
+        "整机厂商"
+      ],
+      "takeaways": [
+        "基础软件合作伙伴露出：iSoftStone（软通动力）、麒麟信安 KYLINSEC、Turbolinux、美亚国云、NCTI 大湾区国创中心、SuperMap 等。",
+        "整机合作伙伴露出：神州鲲泰（KunTai）、宝德（PowerLeader）、清华同方（Tsinghua Tongfang）等。",
+        "演讲人站位正中遮挡部分 Logo，若需完整名单建议核对官方议程资料。"
+      ],
+      "action_items": [
+        "梳理生态联拓名单时，优先对齐软通、麒麟信安、神州鲲泰、宝德等高频露出的核心伙伴。"
+      ],
+      "ocr_text": "基础软件合作伙伴\niSoftStone / 麒麟信安 KYLINSEC / turbolinux / 美亚国云 / NCTI 大湾区国创中心 / SuperMap / 神舟通用（部分被演讲人遮挡）[待核对]\n整机合作伙伴\nKunTai 神州鲲泰 / 宝德 PowerLeader / 清华同方 TSINGHUA TONGFANG\n[右上角悬浮按钮覆盖部分标题区域，顶部小Logo多处较模糊待核对]",
+      "voice_segments": [
+        {
+          "id": "k02_s1",
+          "label": "生态阵容",
+          "text": "这页展示的是鲲鹏生态伙伴墙，分成基础软件和整机两大阵营，覆盖了软通、麒麟信安、超图、神州鲲泰、宝德和清华同方等头部厂商。"
+        },
+        {
+          "id": "k02_s2",
+          "label": "实测说明",
+          "text": "因为演讲人刚好站在画面中间，右上角还有截图按钮压住了标题文字，我们没有强行抹掉文字，避免出现涂糊失真。"
+        }
+      ],
+      "processing": {
+        "crop": [0.0, 0.032, 0.972, 1.0],
+        "erase_regions": [
+          { "type": "rect", "x1": 0.025, "y1": 0.935, "x2": 0.068, "y2": 1.0, "space": "raw" }
+        ],
+        "enhance": true
+      }
+    },
+    {
+      "id": "k03",
+      "filename": "raw/03_DevKit_AI全流程开发工具链.jpg",
+      "title": "DevKit → DevKit AI 全流程智能开发工具链",
+      "category": "AI 工具链",
+      "booth_or_speaker": "鲲鹏开发工具链主题发布",
+      "shot_note": "原图为大角度斜拍、暗场小字模糊且有演讲人遮挡；已按「讲解白板」统一风格重绘为 1600×900 矢量 SVG，细项小字已标注 [待核对]，右下角悬浮「查看原图」可对比。",
+      "tags": [
+        "DevKit AI",
+        "AI Coding",
+        "Agent",
+        "CI/CD"
+      ],
+      "takeaways": [
+        "开发趋势从传统编程转向 AI Coding，生态协同提及 WorkBuddy / Trae / OpenCode / Claude 等。",
+        "鲲鹏开发从 DevKit 工具辅助升级为 DevKit AI：通过自然语言交互，由迁移、开发、调优三大 Agent 自动执行。",
+        "贯通 7 大研发阶段（代码开发 → 代码管理 → 门禁检查 → 开发者测试 → 编译构建 → 调优诊断 → 集成测试），并无缝接入企业现有 CI/CD，一套代码构建多平台。"
+      ],
+      "action_items": [
+        "评估团队现有迁移与性能调优流程中，哪些环节可优先接入 DevKit AI 的 Agent 自动化能力。",
+        "对照官方最新胶片复核左侧三个 Agent 与 IDE 演示窗中标注 [待核对] 的具体子项。"
+      ],
+      "ocr_text": "开发趋势：传统编程 → AI Coding\n生态工具：WorkBuddy / Trae / OpenCode / Claude...\n鲲鹏开发：DevKit → DevKit AI：自然语言交互，迁移、开发、调优自动执行\n左侧三大 Agent：迁移 Agent（Migration agent）、开发 Agent（Development agent）、调优 Agent（Tuning agent）[细项文字模糊待核对]\n上方 AI 能力：多架构代码/SQL/容器智能生成、源码自动向量化；单元测试用例智能生成；编译选项亲和鲲鹏；智能系统诊断、智能系统/应用调优\n中间 7 阶段：代码开发（编码 SDK）、代码管理、门禁检查、开发者测试（Java UT 自动生成）、编译构建（鲲鹏编译工具链）、调优诊断（全场景性能调优）、集成测试（鲲鹏测试工具）\n底部：接入企业现有 CI/CD，一套代码构建多平台 [左侧被遮挡原文待核对]",
+      "voice_segments": [
+        {
+          "id": "k03_s1",
+          "label": "核心升级",
+          "text": "这页原图拍得比较斜、字也很小，所以我们按统一讲解白板风格重绘成了高清架构图。核心信息是鲲鹏开发从 DevKit 升级到了 DevKit AI，由工具辅助变成 Agent 自动执行。"
+        },
+        {
+          "id": "k03_s2",
+          "label": "三大 Agent 与流水线",
+          "text": "左边是迁移、开发、调优三大 Agent，右边把代码开发、管理、门禁、测试、编译、调优和集成验证七个阶段全串起来了，上面还叠了多架构代码生成、单测生成和亲和编译能力。"
+        },
+        {
+          "id": "k03_s3",
+          "label": "落地亮点",
+          "text": "底部最关键的一句话是：它能直接接入企业现有的 CI/CD，做到一套代码构建多平台，大幅降低团队切换成本。原图里看不清的细项我们已经老实标了待核对。"
+        }
+      ],
+      "processing": {
+        "redesigned_image": "redesigned/k03_devkit_ai.svg"
+      }
+    },
+    {
+      "id": "k04",
+      "filename": "raw/04_国泰海通与鲲鹏联创路线.jpg",
+      "title": "国泰海通 × 鲲鹏 2026 联合创新路线",
+      "category": "金融标杆案例",
+      "booth_or_speaker": "国泰海通 × 鲲鹏联合创新案例",
+      "shot_note": "原图右斜仰拍且分辨率偏低（882×654），左侧更早节点被截断；已按「讲解白板」统一风格重绘为 1600×900 矢量时间轴 + 指标卡，并完整保留原图脚注。",
+      "tags": [
+        "国泰海通",
+        "内生国密",
+        "超节点",
+        "金融风控"
+      ],
+      "takeaways": [
+        "2026.4 隐私计算课题联创：为程序化交易策略、大模型构建硬件级隐私保护，共同发布《基于国产加密硬件的证券行业可信计算应用探索》。",
+        "2026.9 清算系统内生国密改造：安全防护 0 改造，完成业内首个数据库透明加密集群改造验证（12 月规划灰度上线），性能损耗仅 4%*。",
+        "2026.12 风控系统鲲鹏超节点联创（TaiShan 950 SuperPoD）：风控时延降低 50%，交易并发上限提升 80%。"
+      ],
+      "action_items": [
+        "在金融/政企客户方案交流中引用「损耗 4%* / 时延 -50% / 并发 +80%」三组数据时，务必附带脚注 *Sysbench 测试数据，非业务实测。"
+      ],
+      "ocr_text": "Joint innovation between Guotai Haitong and Kunpeng\n国泰海通与鲲鹏共筑数载创新之路\n2026.4 Joint innovation in privacy computing 隐私计算课题联创 · 硬件级隐私保护：证券隐私计算新范式，为程序化交易策略、大模型构建硬件级隐私保护；共同发布《基于国产加密硬件的证券行业可信计算应用探索》。\n2026.9 Built-in cryptographic algorithms for the clearing system 清算系统内生国密改造 · 安全防护，0 改造：2026 年在清算和交易落盘场景采用鲲鹏新型号，9 月完成业内首个数据库透明加密集群改造验证，12 月规划灰度上线，性能损耗仅 4%*。\n2026.12 Joint innovation in risk control with TaiShan 950 SuperPoD 风控系统鲲鹏超节点联创 · 低时延、高并发：2026 年联手鲲鹏超节点基于风控系统开展联创，风控时延降低 50%，交易并发上限提升 80%，解决风控业务性能瓶颈，打开为全球机构客户提供定制风控服务的可能性。\n脚注：* Sysbench 测试数据，非业务实测",
+      "voice_segments": [
+        {
+          "id": "k04_s1",
+          "label": "三步联创路线",
+          "text": "这页是国泰海通和鲲鹏在 2026 年的三步联合创新路线图，从 4 月的隐私计算，走到 9 月的清算系统内生国密改造，再到 12 月的风控超节点联创。"
+        },
+        {
+          "id": "k04_s2",
+          "label": "关键数据亮点",
+          "text": "最抓眼球的三个数字是：数据库透明加密做到 0 改造、性能损耗仅 4%；基于 TaiShan 950 超节点的风控联创，时延降低 50%，交易并发上限提升 80%。"
+        },
+        {
+          "id": "k04_s3",
+          "label": "引用提醒",
+          "text": "特别提醒同事，对外引用这组性能数据时，记得保留原图底部的口径说明：性能损耗 4% 为 Sysbench 测试数据，非业务实测。"
+        }
+      ],
+      "processing": {
+        "redesigned_image": "redesigned/k04_guotai_haitong.svg"
+      }
+    }
+  ]
+}

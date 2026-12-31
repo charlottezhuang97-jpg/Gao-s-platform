@@ -10,9 +10,16 @@ description: >-
 - **轨道 A（常规可修复照片）**：纯本地算法执行透视拉正、消人头、智能裁剪、文字清晰度增强（零 AI 生图失真）；同时 HTML 内置手动修图工具。
 - **轨道 B（严重模糊但高价值照片）**：提取文字结构、示意图、数据图表、思维导图等元素，按 [board_redesign_style.md](./references/board_redesign_style.md)（「开发者学习社区 · 讲解白板」统一风格）重构为高清赋能图（优先 `1600×900` 矢量 SVG），并保留原始模糊图供「对比原图」溯源。
 
-## Prerequisites
+## Prerequisites & Zero-Friction Auto-Bootstrap
 
-- Python 3 + `Pillow`（`PIL`）。**不依赖** `numpy` 或 `cv2`。
+- **一行指令多 Agent 通用**：支持在 **Codex / DeepSeek Harness / Gemini / Antigravity** 中直接用一句话触发（如「用 `expo-photo-share` 整理这些展会照片」）。
+- **自动依赖自检**：执行脚本前先自动检测并按需静默安装 `Pillow`（唯一第三方依赖，**不依赖** `numpy` 或 `cv2`）：
+  ```bash
+  python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q Pillow
+  ```
+- **支持两种照片输入方式**：
+  1. 用户直接在聊天窗口发送/上传图片 → Agent 自动保存到 `<work_dir>/raw/`。
+  2. 用户提供本地目录（如 `photos/raw/`）。
 - macOS 可用自带 `sips` 自动转换 `.heic`/`.heif` 照片。
 - 可选：`generate_audio.py` 支持通过 OpenAI 兼容 TTS API、`edge-tts` CLI 或 macOS `say` 预先生成片段语音；即便不预生成，HTML 内置的 3 引擎语音系统也支持浏览器离线朗读 + 在线填入 API 一键生成并嵌入 AI 语音。
 
@@ -26,6 +33,7 @@ description: >-
        --out <path/to/assessment.json>
      ```
    - 自动评估每张照片的锐度（`sharp`/`soft`/`blurry`）、曝光（`dark`/`normal`/`overexposed`）和 64-bit dHash 连拍重复组（自动挑出最清晰的一张推荐保留）。
+   - **真实照片质检提示**：LED 大屏点阵摩尔纹与截图图标会让量化锐度偏高，因此必须配合视觉逐张看图识别斜拍糊字、反光与截图 UI 杂物；半透明图标若直接压在重要文字/Logo 上，**不要强行扩散涂抹毁字**，改用裁剪边缘或走轨道 B 白板重绘。
    - 如果超过 20 张照片，可并发派发轻量子代理分批查看并汇总元数据。
 
 2. **吐出《讲演标准初筛报告》并等待确认（核心门禁）**

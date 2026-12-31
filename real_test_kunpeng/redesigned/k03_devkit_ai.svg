@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#EDF5FB"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEAFB"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#DCE1EC"/>
+    </pattern>
+    <linearGradient id="focusBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8BD4FF"/>
+      <stop offset="100%" stop-color="#477AE9"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E8F0FF"/>
+      <stop offset="100%" stop-color="#DCD6FF"/>
+    </linearGradient>
+    <linearGradient id="glassSoft" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF4FE"/>
+    </linearGradient>
+    <linearGradient id="pipeTrack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#55AEDB"/>
+      <stop offset="55%" stop-color="#477AE9"/>
+      <stop offset="100%" stop-color="#AB8BE0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#6B8DC9" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0 0L9 4.5L0 9" fill="none" stroke="#55AEDB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrPurple" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0 0L9 4.5L0 9" fill="none" stroke="#AB8BE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrPink" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0 0L9 4.5L0 9" fill="none" stroke="#D29CAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <g font-family="HarmonyOS Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+    <!-- Canvas background + subtle dot grid -->
+    <rect width="1600" height="900" fill="url(#bg)"/>
+    <rect width="1600" height="900" fill="url(#dots)" opacity="0.72"/>
+
+    <!-- Top tags row -->
+    <rect x="64" y="48" width="292" height="36" rx="18" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="210" y="72" font-size="15" font-weight="600" fill="#4C92B7" text-anchor="middle">开发趋势：传统编程 → AI Coding</text>
+
+    <rect x="1126" y="48" width="410" height="36" rx="18" fill="#F4F1FF" stroke="#E2DAFF" stroke-width="1.5"/>
+    <text x="1331" y="72" font-size="14" font-weight="600" fill="#6E56CF" text-anchor="middle">生态协同：WorkBuddy / Trae / OpenCode / Claude...</text>
+
+    <!-- Main title -->
+    <text x="64" y="138" font-size="40" font-weight="700" fill="#101828">鲲鹏开发：DevKit → DevKit AI</text>
+    <text x="64" y="176" font-size="20" font-weight="500" fill="#4C6382">自然语言交互，迁移、开发、调优自动执行</text>
+
+    <!-- Legend -->
+    <g transform="translate(1152, 128)">
+      <line x1="0" y1="8" x2="28" y2="8" stroke="#55AEDB" stroke-width="3" stroke-linecap="round"/>
+      <text x="36" y="13" font-size="14" fill="#64748B">指令 / 主流程</text>
+      <line x1="142" y1="8" x2="170" y2="8" stroke="#AB8BE0" stroke-width="3" stroke-linecap="round"/>
+      <text x="178" y="13" font-size="14" fill="#64748B">AI 能力协同</text>
+      <line x1="274" y1="8" x2="302" y2="8" stroke="#D29CAE" stroke-width="3" stroke-linecap="round"/>
+      <text x="310" y="13" font-size="14" fill="#64748B">流水线接入</text>
+    </g>
+
+    <!-- Left Zone: Outer container for 3 Agents -->
+    <rect x="64" y="218" width="352" height="516" rx="22" fill="#F3F6FD" stroke="#DCE5F6" stroke-width="1.5"/>
+    <text x="92" y="256" font-size="18" font-weight="700" fill="#344255">三大核心 Agent</text>
+    <text x="388" y="256" font-size="13" fill="#7789A4" text-anchor="end">原图细项待核对</text>
+
+    <!-- Agent Card 1: 迁移 Agent -->
+    <g filter="url(#cardShadow)">
+      <rect x="88" y="278" width="304" height="128" rx="18" fill="url(#focusBlue)" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="114" y="320" font-size="24" font-weight="700" fill="#FFFFFF">迁移 Agent</text>
+      <text x="114" y="348" font-size="14" fill="#E6F4FF">Migration Agent</text>
+      <rect x="114" y="362" width="246" height="28" rx="9" fill="rgba(255,255,255,0.22)"/>
+      <text x="126" y="381" font-size="13" fill="#FFFFFF">源码 / 应用迁移分析 [细项待核对]</text>
+    </g>
+
+    <!-- Agent Card 2: 开发 Agent -->
+    <g filter="url(#cardShadow)">
+      <rect x="88" y="428" width="304" height="128" rx="18" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="114" y="470" font-size="24" font-weight="700" fill="#344255">开发 Agent</text>
+      <text x="114" y="498" font-size="14" fill="#64748B">Development Agent</text>
+      <rect x="114" y="512" width="246" height="28" rx="9" fill="#E8F4FC"/>
+      <text x="126" y="531" font-size="13" fill="#4C92B7">智能编码与辅助开发 [细项待核对]</text>
+    </g>
+
+    <!-- Agent Card 3: 调优 Agent -->
+    <g filter="url(#cardShadow)">
+      <rect x="88" y="578" width="304" height="128" rx="18" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="114" y="620" font-size="24" font-weight="700" fill="#344255">调优 Agent</text>
+      <text x="114" y="648" font-size="14" fill="#64748B">Tuning Agent</text>
+      <rect x="114" y="662" width="246" height="28" rx="9" fill="#E8F4FC"/>
+      <text x="126" y="681" font-size="13" fill="#4C92B7">性能诊断与自动调优 [细项待核对]</text>
+    </g>
+
+    <!-- Semantic arrows from left Agents to right workflow -->
+    <path d="M 392 342 C 424 342, 424 492, 460 492" fill="none" stroke="#55AEDB" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+    <path d="M 392 492 L 460 492" fill="none" stroke="#55AEDB" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+    <path d="M 392 642 C 424 642, 424 492, 460 492" fill="none" stroke="#55AEDB" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+
+    <!-- Right Main Zone Outer Panel -->
+    <rect x="466" y="218" width="1070" height="516" rx="22" fill="#FFFFFF" stroke="#DCE5F6" stroke-width="1.5"/>
+    <text x="496" y="256" font-size="18" font-weight="700" fill="#344255">AI 增强的 7 阶段全流程研发流水线</text>
+    <text x="1508" y="256" font-size="13" fill="#7789A4" text-anchor="end">原图左侧 IDE 终端内容较糊，已标记待核对</text>
+
+    <!-- Top 4 AI Capability Cards -->
+    <g filter="url(#cardShadow)">
+      <!-- Cap 1 -->
+      <rect x="496" y="280" width="252" height="114" rx="16" fill="url(#glassSoft)" stroke="#C6D9F5" stroke-width="1.5"/>
+      <rect x="514" y="296" width="84" height="24" rx="12" fill="#E8F4FC"/>
+      <text x="556" y="313" font-size="12" font-weight="700" fill="#4C92B7" text-anchor="middle">智能生成</text>
+      <text x="514" y="346" font-size="17" font-weight="700" fill="#101828">多架构代码 / SQL / 容器</text>
+      <text x="514" y="372" font-size="14" fill="#64748B">智能生成 · 源码自动向量化</text>
+
+      <!-- Cap 2 -->
+      <rect x="764" y="280" width="228" height="114" rx="16" fill="url(#glassSoft)" stroke="#D8CEFA" stroke-width="1.5"/>
+      <rect x="782" y="296" width="84" height="24" rx="12" fill="#F4F1FF"/>
+      <text x="824" y="313" font-size="12" font-weight="700" fill="#6E56CF" text-anchor="middle">智能测试</text>
+      <text x="782" y="346" font-size="17" font-weight="700" fill="#101828">单元测试用例</text>
+      <text x="782" y="372" font-size="14" fill="#64748B">自动化智能生成</text>
+
+      <!-- Cap 3 -->
+      <rect x="1008" y="280" width="228" height="114" rx="16" fill="url(#glassSoft)" stroke="#C6D9F5" stroke-width="1.5"/>
+      <rect x="1026" y="296" width="84" height="24" rx="12" fill="#E8F4FC"/>
+      <text x="1068" y="313" font-size="12" font-weight="700" fill="#4C92B7" text-anchor="middle">编译亲和</text>
+      <text x="1026" y="346" font-size="17" font-weight="700" fill="#101828">编译选项亲和鲲鹏</text>
+      <text x="1026" y="372" font-size="14" fill="#64748B">自动适配与参数推荐</text>
+
+      <!-- Cap 4 -->
+      <rect x="1252" y="280" width="256" height="114" rx="16" fill="url(#glassSoft)" stroke="#D8CEFA" stroke-width="1.5"/>
+      <rect x="1270" y="296" width="84" height="24" rx="12" fill="#F4F1FF"/>
+      <text x="1312" y="313" font-size="12" font-weight="700" fill="#6E56CF" text-anchor="middle">智能调优</text>
+      <text x="1270" y="346" font-size="17" font-weight="700" fill="#101828">智能系统诊断</text>
+      <text x="1270" y="372" font-size="14" fill="#64748B">系统 / 应用级自动调优</text>
+    </g>
+
+    <!-- Upward synergy arrows from pipeline nodes to top AI cards -->
+    <path d="M 564 468 L 564 402" fill="none" stroke="#AB8BE0" stroke-width="2.4" marker-end="url(#arrPurple)"/>
+    <path d="M 998 468 C 998 430, 878 430, 878 402" fill="none" stroke="#AB8BE0" stroke-width="2.4" marker-end="url(#arrPurple)"/>
+    <path d="M 1142 468 C 1142 432, 1122 432, 1122 402" fill="none" stroke="#AB8BE0" stroke-width="2.4" marker-end="url(#arrPurple)"/>
+    <path d="M 1286 468 C 1286 432, 1380 432, 1380 402" fill="none" stroke="#AB8BE0" stroke-width="2.4" marker-end="url(#arrPurple)"/>
+
+    <!-- Middle 7-Stage Pipeline Ribbon -->
+    <rect x="496" y="476" width="1012" height="14" rx="7" fill="url(#pipeTrack)" opacity="0.26"/>
+    <line x1="564" y1="483" x2="1430" y2="483" stroke="url(#pipeTrack)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Stage Nodes (7 evenly spaced across x=564..1430, step=144.3) -->
+    <!-- 1. 代码开发 -->
+    <circle cx="564" cy="483" r="11" fill="#FFFFFF" stroke="#477AE9" stroke-width="4"/>
+    <rect x="500" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="564" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">代码开发</text>
+    <text x="564" y="568" font-size="12" fill="#64748B" text-anchor="middle">Code Dev</text>
+    <rect x="508" y="608" width="112" height="36" rx="10" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="564" y="631" font-size="13" font-weight="600" fill="#4C92B7" text-anchor="middle">编码 SDK</text>
+
+    <!-- 2. 代码管理 -->
+    <circle cx="708" cy="483" r="11" fill="#FFFFFF" stroke="#477AE9" stroke-width="4"/>
+    <rect x="644" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="708" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">代码管理</text>
+    <text x="708" y="568" font-size="12" fill="#64748B" text-anchor="middle">Code Mgmt</text>
+    <rect x="652" y="608" width="112" height="36" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="708" y="631" font-size="12" fill="#7789A4" text-anchor="middle">[细项待核对]</text>
+
+    <!-- 3. 门禁检查 -->
+    <circle cx="852" cy="483" r="11" fill="#FFFFFF" stroke="#55AEDB" stroke-width="4"/>
+    <rect x="788" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="852" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">门禁检查</text>
+    <text x="852" y="568" font-size="12" fill="#64748B" text-anchor="middle">Gate Checks</text>
+    <rect x="796" y="608" width="112" height="36" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="852" y="631" font-size="12" fill="#7789A4" text-anchor="middle">[被遮挡待核对]</text>
+
+    <!-- 4. 开发者测试 -->
+    <circle cx="997" cy="483" r="11" fill="#FFFFFF" stroke="#477AE9" stroke-width="4"/>
+    <rect x="933" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="997" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">开发者测试</text>
+    <text x="997" y="568" font-size="12" fill="#64748B" text-anchor="middle">Dev Testing</text>
+    <rect x="935" y="608" width="124" height="36" rx="10" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="997" y="631" font-size="12.5" font-weight="600" fill="#4C92B7" text-anchor="middle">Java UT 自动生成</text>
+
+    <!-- 5. 编译构建 -->
+    <circle cx="1141" cy="483" r="11" fill="#FFFFFF" stroke="#6E56CF" stroke-width="4"/>
+    <rect x="1077" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="1141" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">编译构建</text>
+    <text x="1141" y="568" font-size="12" fill="#64748B" text-anchor="middle">Compile &amp; Build</text>
+    <rect x="1079" y="608" width="124" height="36" rx="10" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="1141" y="631" font-size="12.5" font-weight="600" fill="#4C92B7" text-anchor="middle">鲲鹏编译工具链</text>
+
+    <!-- 6. 调优诊断 -->
+    <circle cx="1286" cy="483" r="11" fill="#FFFFFF" stroke="#AB8BE0" stroke-width="4"/>
+    <rect x="1222" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="1286" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">调优诊断</text>
+    <text x="1286" y="568" font-size="12" fill="#64748B" text-anchor="middle">Tuning &amp; Diag</text>
+    <rect x="1224" y="608" width="124" height="36" rx="10" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="1286" y="631" font-size="12.5" font-weight="600" fill="#4C92B7" text-anchor="middle">全场景性能调优</text>
+
+    <!-- 7. 集成测试 -->
+    <circle cx="1430" cy="483" r="11" fill="#FFFFFF" stroke="#AB8BE0" stroke-width="4"/>
+    <rect x="1366" y="514" width="128" height="72" rx="14" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="1430" y="544" font-size="16" font-weight="700" fill="#101828" text-anchor="middle">集成测试</text>
+    <text x="1430" y="568" font-size="12" fill="#64748B" text-anchor="middle">Integration</text>
+    <rect x="1368" y="608" width="124" height="36" rx="10" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="1430" y="631" font-size="12.5" font-weight="600" fill="#4C92B7" text-anchor="middle">鲲鹏测试工具</text>
+
+    <!-- Pipeline note -->
+    <text x="1001" y="692" font-size="14" fill="#64748B" text-anchor="middle">自然语言驱动全流程：从代码迁移、智能编码、UT 生成，到鲲鹏亲和编译、系统调优与集成验证</text>
+
+    <!-- Connector from pipeline down to CI/CD bar -->
+    <path d="M 1001 734 L 1001 764" fill="none" stroke="#D29CAE" stroke-width="2.6" marker-end="url(#arrPink)"/>
+
+    <!-- Bottom Blush Foundation Bar: CI/CD -->
+    <rect x="64" y="772" width="1472" height="76" rx="16" fill="#F5EAF0" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="800" y="806" font-size="22" font-weight="700" fill="#8D6579" text-anchor="middle">无缝接入企业现有 CI / CD，一套代码构建多平台</text>
+    <text x="800" y="833" font-size="14" fill="#9E798B" text-anchor="middle">Integrates with existing enterprise CI/CD for multi-platform builds（原图右侧与底部边缘有少量截断 / 演讲人遮挡 [待核对]）</text>
+  </g>
+</svg>

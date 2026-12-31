@@ -1,0 +1,71 @@
+{
+  "input_dir": "/Users/zhuangzhiyi/Desktop/展会照片分享/real_test_kunpeng/raw",
+  "total_photos": 4,
+  "sharp_count": 4,
+  "soft_count": 0,
+  "blurry_count": 0,
+  "duplicate_groups": 0,
+  "recommended_keep_count": 4,
+  "photos": [
+    {
+      "filename": "01_鲲鹏主论坛开场_突破共进.jpg",
+      "size": [
+        1124,
+        634
+      ],
+      "aspect_ratio": 1.773,
+      "sharpness_score": 45.35,
+      "blur_flag": "sharp",
+      "brightness": 210.4,
+      "exposure_flag": "normal",
+      "dhash": "0f8fa0e1e0608404",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "02_鲲鹏生态合作伙伴.jpg",
+      "size": [
+        1150,
+        730
+      ],
+      "aspect_ratio": 1.575,
+      "sharpness_score": 46.36,
+      "blur_flag": "sharp",
+      "brightness": 129.0,
+      "exposure_flag": "normal",
+      "dhash": "9e870f2727272727",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "03_DevKit_AI全流程开发工具链.jpg",
+      "size": [
+        1468,
+        906
+      ],
+      "aspect_ratio": 1.62,
+      "sharpness_score": 48.6,
+      "blur_flag": "sharp",
+      "brightness": 79.9,
+      "exposure_flag": "normal",
+      "dhash": "4639aac0c289c909",
+      "duplicate_group": null,
+      "recommended_keep": true
+    },
+    {
+      "filename": "04_国泰海通与鲲鹏联创路线.jpg",
+      "size": [
+        882,
+        654
+      ],
+      "aspect_ratio": 1.349,
+      "sharpness_score": 48.02,
+      "blur_flag": "sharp",
+      "brightness": 75.7,
+      "exposure_flag": "normal",
+      "dhash": "19795b4949494b0b",
+      "duplicate_group": null,
+      "recommended_keep": true
+    }
+  ]
+}

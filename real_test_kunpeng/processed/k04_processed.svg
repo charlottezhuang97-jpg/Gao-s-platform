@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#EDF5FB"/>
+      <stop offset="30%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEAFB"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#DCE1EC"/>
+    </pattern>
+    <linearGradient id="focusBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8BD4FF"/>
+      <stop offset="100%" stop-color="#477AE9"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#EDF3FF"/>
+      <stop offset="100%" stop-color="#E3DDFF"/>
+    </linearGradient>
+    <linearGradient id="timelineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8BD4FF"/>
+      <stop offset="52%" stop-color="#477AE9"/>
+      <stop offset="100%" stop-color="#AB8BE0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#6B8DC9" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arrTimeline" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10" fill="#AB8BE0"/>
+    </marker>
+  </defs>
+
+  <g font-family="HarmonyOS Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+    <!-- Canvas background + dot grid -->
+    <rect width="1600" height="900" fill="url(#bg)"/>
+    <rect width="1600" height="900" fill="url(#dots)" opacity="0.72"/>
+
+    <!-- Header -->
+    <text x="64" y="106" font-size="40" font-weight="700" fill="#101828">国泰海通与鲲鹏共筑数载创新之路</text>
+    <text x="64" y="144" font-size="19" fill="#64748B">Joint innovation between Guotai Haitong and Kunpeng</text>
+
+    <!-- Top-right 3 KPI summary pills -->
+    <g transform="translate(1038, 66)">
+      <rect x="0" y="0" width="162" height="78" rx="16" fill="#FFFFFF" stroke="#DCE5F6" stroke-width="1.5"/>
+      <text x="81" y="34" font-size="13" font-weight="600" fill="#7789A4" text-anchor="middle">加密性能损耗</text>
+      <text x="81" y="62" font-size="25" font-weight="800" fill="#477AE9" text-anchor="middle">仅 4%*</text>
+
+      <rect x="174" y="0" width="162" height="78" rx="16" fill="#FFFFFF" stroke="#DCE5F6" stroke-width="1.5"/>
+      <text x="255" y="34" font-size="13" font-weight="600" fill="#7789A4" text-anchor="middle">风控时延</text>
+      <text x="255" y="62" font-size="25" font-weight="800" fill="#0D9488" text-anchor="middle">−50%</text>
+
+      <rect x="348" y="0" width="162" height="78" rx="16" fill="#FFFFFF" stroke="#DCE5F6" stroke-width="1.5"/>
+      <text x="429" y="34" font-size="13" font-weight="600" fill="#7789A4" text-anchor="middle">交易并发上限</text>
+      <text x="429" y="62" font-size="25" font-weight="800" fill="#6E56CF" text-anchor="middle">+80%</text>
+    </g>
+
+    <!-- Horizontal Timeline Axis -->
+    <line x1="88" y1="262" x2="1508" y2="262" stroke="url(#timelineGrad)" stroke-width="5" stroke-linecap="round" marker-end="url(#arrTimeline)"/>
+
+    <!-- Milestone 1: 2026.4 -->
+    <g transform="translate(64, 0)">
+      <text x="234" y="218" font-size="28" font-weight="800" fill="#344255" text-anchor="middle">2026.4</text>
+      <text x="234" y="242" font-size="14" fill="#64748B" text-anchor="middle">隐私计算课题联创</text>
+      <circle cx="234" cy="262" r="11" fill="#FFFFFF" stroke="#55AEDB" stroke-width="4.5"/>
+      <line x1="234" y1="276" x2="234" y2="306" stroke="#55AEDB" stroke-width="2.4" stroke-dasharray="4 4"/>
+
+      <g filter="url(#cardShadow)">
+        <rect x="0" y="308" width="468" height="492" rx="22" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="28" y="336" width="184" height="34" rx="17" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="120" y="359" font-size="15" font-weight="700" fill="#4C92B7" text-anchor="middle">硬件级隐私保护</text>
+        <text x="28" y="406" font-size="22" font-weight="700" fill="#101828">隐私计算课题联创</text>
+        <text x="28" y="432" font-size="13.5" fill="#64748B">Joint innovation in privacy computing</text>
+        <line x1="28" y1="454" x2="440" y2="454" stroke="#DCE5F6" stroke-width="1.5"/>
+
+        <!-- Bullet 1 -->
+        <circle cx="38" cy="492" r="5" fill="#55AEDB"/>
+        <text x="56" y="497" font-size="17" font-weight="700" fill="#1E293B">证券隐私计算新范式</text>
+        <text x="56" y="528" font-size="16" fill="#344054">为程序化交易策略、大模型构建</text>
+        <text x="56" y="556" font-size="16" fill="#344054">硬件级隐私保护能力。</text>
+
+        <!-- Bullet 2 -->
+        <circle cx="38" cy="606" r="5" fill="#55AEDB"/>
+        <text x="56" y="611" font-size="17" font-weight="700" fill="#1E293B">联合发布行业探索成果</text>
+        <text x="56" y="642" font-size="16" fill="#344054">共同发布《基于国产加密硬件的</text>
+        <text x="56" y="670" font-size="16" fill="#344054">证券行业可信计算应用探索》。</text>
+
+        <rect x="28" y="720" width="412" height="52" rx="14" fill="#FFFFFF" stroke="#DCE5F6" stroke-width="1"/>
+        <text x="234" y="752" font-size="14.5" font-weight="600" fill="#4C92B7" text-anchor="middle">Hardware-level privacy protection</text>
+      </g>
+    </g>
+
+    <!-- Milestone 2: 2026.9 -->
+    <g transform="translate(566, 0)">
+      <text x="234" y="218" font-size="28" font-weight="800" fill="#344255" text-anchor="middle">2026.9</text>
+      <text x="234" y="242" font-size="14" fill="#64748B" text-anchor="middle">清算系统内生国密改造</text>
+      <circle cx="234" cy="262" r="11" fill="#FFFFFF" stroke="#477AE9" stroke-width="4.5"/>
+      <line x1="234" y1="276" x2="234" y2="306" stroke="#477AE9" stroke-width="2.4" stroke-dasharray="4 4"/>
+
+      <g filter="url(#cardShadow)">
+        <rect x="0" y="308" width="468" height="492" rx="22" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="28" y="336" width="184" height="34" rx="17" fill="#E8F4FC" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="120" y="359" font-size="15" font-weight="700" fill="#477AE9" text-anchor="middle">安全防护，0 改造</text>
+        <text x="28" y="406" font-size="22" font-weight="700" fill="#101828">清算系统内生国密改造</text>
+        <text x="28" y="432" font-size="13.5" fill="#64748B">Built-in cryptographic algorithms for clearing</text>
+        <line x1="28" y1="454" x2="440" y2="454" stroke="#DCE5F6" stroke-width="1.5"/>
+
+        <circle cx="38" cy="492" r="5" fill="#477AE9"/>
+        <text x="56" y="497" font-size="17" font-weight="700" fill="#1E293B">采用鲲鹏新型号落地</text>
+        <text x="56" y="528" font-size="16" fill="#344054">2026 年在清算和交易落盘场景</text>
+        <text x="56" y="556" font-size="16" fill="#344054">引入鲲鹏新型号内生国密能力。</text>
+
+        <circle cx="38" cy="606" r="5" fill="#477AE9"/>
+        <text x="56" y="611" font-size="17" font-weight="700" fill="#1E293B">业内首个透明加密集群验证</text>
+        <text x="56" y="642" font-size="16" fill="#344054">9 月完成数据库透明加密集群改造</text>
+        <text x="56" y="670" font-size="16" fill="#344054">验证，12 月规划灰度上线。</text>
+
+        <rect x="28" y="714" width="412" height="58" rx="14" fill="url(#focusBlue)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="234" y="750" font-size="19" font-weight="800" fill="#FFFFFF" text-anchor="middle">性能损耗仅 4%*</text>
+      </g>
+    </g>
+
+    <!-- Milestone 3: 2026.12 -->
+    <g transform="translate(1068, 0)">
+      <text x="234" y="218" font-size="28" font-weight="800" fill="#344255" text-anchor="middle">2026.12</text>
+      <text x="234" y="242" font-size="14" fill="#64748B" text-anchor="middle">风控系统鲲鹏超节点联创</text>
+      <circle cx="234" cy="262" r="11" fill="#FFFFFF" stroke="#AB8BE0" stroke-width="4.5"/>
+      <line x1="234" y1="276" x2="234" y2="306" stroke="#AB8BE0" stroke-width="2.4" stroke-dasharray="4 4"/>
+
+      <g filter="url(#cardShadow)">
+        <rect x="0" y="308" width="468" height="492" rx="22" fill="url(#glassCard)" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="28" y="336" width="184" height="34" rx="17" fill="#F4F1FF" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="120" y="359" font-size="15" font-weight="700" fill="#6E56CF" text-anchor="middle">低时延、高并发</text>
+        <text x="28" y="406" font-size="22" font-weight="700" fill="#101828">风控系统鲲鹏超节点联创</text>
+        <text x="28" y="432" font-size="13.5" fill="#64748B">Joint innovation with TaiShan 950 SuperPoD</text>
+        <line x1="28" y1="454" x2="440" y2="454" stroke="#DCE5F6" stroke-width="1.5"/>
+
+        <circle cx="38" cy="492" r="5" fill="#AB8BE0"/>
+        <text x="56" y="497" font-size="17" font-weight="700" fill="#1E293B">突破风控业务性能瓶颈</text>
+        <text x="56" y="528" font-size="16" fill="#344054">2026 年联手鲲鹏超节点基于</text>
+        <text x="56" y="556" font-size="16" fill="#344054">风控系统开展联合创新。</text>
+
+        <circle cx="38" cy="606" r="5" fill="#AB8BE0"/>
+        <text x="56" y="611" font-size="17" font-weight="700" fill="#1E293B">支撑全球机构定制服务</text>
+        <text x="56" y="642" font-size="16" fill="#344054">打开为全球机构客户提供</text>
+        <text x="56" y="670" font-size="16" fill="#344054">定制风控服务的可能性。</text>
+
+        <!-- Dual KPI highlight boxes -->
+        <rect x="28" y="714" width="198" height="58" rx="14" fill="#ECFDF8" stroke="#A7F3D0" stroke-width="1.5"/>
+        <text x="127" y="750" font-size="18" font-weight="800" fill="#0D9488" text-anchor="middle">风控时延 −50%</text>
+
+        <rect x="242" y="714" width="198" height="58" rx="14" fill="#F4F1FF" stroke="#DDD6FE" stroke-width="1.5"/>
+        <text x="341" y="750" font-size="18" font-weight="800" fill="#6E56CF" text-anchor="middle">并发上限 +80%</text>
+      </g>
+    </g>
+
+    <!-- Footer footnote -->
+    <rect x="64" y="822" width="1472" height="44" rx="12" fill="#F5EAF0" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="88" y="850" font-size="14" fill="#8D6579">* Sysbench 测试数据，非业务实测</text>
+    <text x="1512" y="850" font-size="13.5" fill="#9E798B" text-anchor="end">原图左侧更早时间节点被拍摄截断，未做补充臆造</text>
+  </g>
+</svg>
