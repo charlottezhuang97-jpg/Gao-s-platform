@@ -475,18 +475,32 @@
   .cf-spine-left { left: 0; transform-origin: left center; transform: rotateY(90deg); }
   .cf-spine-right { right: 0; transform-origin: right center; transform: rotateY(-90deg); }
 
-  .cf-stage.is-shelf { perspective: 2000px; }
-  .cf-stage.is-shelf .cf-card:not(.is-active) {
-    padding: 0; border-radius: 6px; gap: 0; border: 1px solid rgba(255, 255, 255, 0.25);
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.48);
+  .cf-stage.is-shelf { perspective: none; overflow: hidden; }
+  .cf-stage.is-shelf .cf-spine { display: none; }
+  .cf-stage.is-shelf .cf-card:not(.is-expanded) {
+    padding: 0; border-radius: 4px; gap: 0; border: 1px solid rgba(255, 255, 255, 0.55);
+    background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: -8px 14px 28px rgba(15, 23, 42, 0.22);
   }
-  .cf-stage.is-shelf .cf-card:not(.is-active) .cf-card-media { border-radius: 6px; box-shadow: none; }
-  .cf-stage.is-shelf .cf-card:not(.is-active) .cf-card-bar { display: none; }
-  .cf-stage.is-shelf .cf-card:not(.is-active) .cf-spine { opacity: 1; }
-  .cf-stage.is-shelf .cf-card[data-side="left"] .cf-spine-right { opacity: 0; }
-  .cf-stage.is-shelf .cf-card[data-side="right"] .cf-spine-left { opacity: 0; }
-  .cf-stage.is-shelf .cf-card:not(.is-active):hover { filter: brightness(1.08) !important; }
+  .cf-stage.is-shelf .cf-card:not(.is-expanded) .cf-card-media { border-radius: 3px; box-shadow: none; }
+  .cf-stage.is-shelf .cf-card:not(.is-expanded) .cf-card-bar { display: none; }
+  .cf-stage.is-shelf .cf-card:not(.is-expanded) .cf-card-hint { display: none; }
+  .cf-stage.is-shelf .cf-card:not(.is-active):hover { filter: brightness(1.06) !important; }
+  .cf-iso-plus {
+    display: none; position: absolute; top: -44px; left: 50%;
+    transform: translateX(-50%) skewY(-22deg) scaleX(1.32);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(15, 23, 42, 0.55);
+    color: #0f172a; font-size: 18px; font-weight: 400; line-height: 1;
+    align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    pointer-events: none; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .cf-stage.is-shelf .cf-card.is-active:not(.is-expanded) .cf-iso-plus { display: flex; }
+  .cf-stage.is-shelf .cf-card.is-active:not(.is-expanded):hover .cf-iso-plus {
+    background: var(--accent-solid); color: #fff; border-color: var(--accent-solid);
+    transform: translateX(-50%) skewY(-22deg) scaleX(1.32) scale(1.1);
+  }
 
   /* Contact-sheet Grid Overview (全览) */
   .cf-stage.is-grid {
@@ -1403,6 +1417,7 @@
 
   let currentView = "carousel";
   let playbackLayout = ["front", "side", "grid"].includes(state.playback_layout) ? state.playback_layout : "front";
+  let sideExpanded = false;
   let currentPanelTab = "points";
   let currentIdx = 0;
   let drawerOpen = false;
@@ -1655,6 +1670,7 @@
 
   function setPlaybackLayout(layout) {
     playbackLayout = ["front", "side", "grid"].includes(layout) ? layout : "front";
+    sideExpanded = false;
     state.playback_layout = playbackLayout;
     document.querySelectorAll("[data-play-layout]").forEach((b) => {
       b.classList.toggle("active", b.dataset.playLayout === playbackLayout);
@@ -1719,6 +1735,7 @@
       const spineTxt = `${String(idx + 1).padStart(2, "0")} · ${p.title}`;
       return `
       <div class="cf-card" data-cf-idx="${idx}">
+        <div class="cf-iso-plus" aria-hidden="true">+</div>
         <div class="cf-spine cf-spine-left" style="background:${sp.bg};color:${sp.fg};"><span>${escapeHtml(spineTxt)}</span></div>
         <div class="cf-spine cf-spine-right" style="background:${sp.bg};color:${sp.fg};"><span>${escapeHtml(spineTxt)}</span></div>
         <div class="cf-card-media">
@@ -1735,12 +1752,27 @@
       </div>`;
     }).join("");
     stage.querySelectorAll(".cf-card").forEach((card) => {
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (e) => {
+        e.stopPropagation();
         const idx = Number(card.dataset.cfIdx);
         if (playbackLayout === "grid") {
           currentIdx = idx;
           if (isSpeakingNow) stopAllSpeech();
           setPlaybackLayout("front");
+          return;
+        }
+        if (playbackLayout === "side") {
+          if (idx !== currentIdx) {
+            currentIdx = idx;
+            sideExpanded = false;
+            if (isSpeakingNow) stopAllSpeech();
+            renderCarousel();
+          } else if (!sideExpanded) {
+            sideExpanded = true;
+            renderCarousel();
+          } else {
+            switchView("focus");
+          }
           return;
         }
         if (idx === currentIdx) switchView("focus");
@@ -1755,14 +1787,16 @@
     const vh = window.innerHeight || 800;
     const maxMediaW = Math.min(vw * 0.78, 1100);
     const maxMediaH = Math.min(vh * 0.70, 640);
-    const sideH = Math.round(Math.min(vh * 0.62, 500));
-    const sideW = Math.round(sideH * 0.90);
+    const selW = Math.round(Math.min(vw * 0.34, 440));
+    const selH = Math.round(selW * 0.64);
+    const stkW = Math.round(Math.min(vw * 0.25, 320));
+    const stkH = Math.round(stkW * 0.64);
 
     $("cfStage").querySelectorAll(".cf-card").forEach((card) => {
       const idx = Number(card.dataset.cfIdx);
-      if (isSide && idx !== currentIdx) {
-        card.style.width = sideW + "px";
-        card.style.height = sideH + "px";
+      if (isSide && !(sideExpanded && idx === currentIdx)) {
+        card.style.width = (idx === currentIdx ? selW : stkW) + "px";
+        card.style.height = (idx === currentIdx ? selH : stkH) + "px";
       } else {
         const sz = (state.photos[idx] && state.photos[idx].processed_size) || [1280, 720];
         const ar = (sz[0] || 1280) / Math.max(1, sz[1] || 720);
@@ -1803,24 +1837,36 @@
       if (isGrid) return;
 
       if (isSide) {
-        card.dataset.side = off === 0 ? "center" : (off < 0 ? "left" : "right");
-        if (off === 0) {
-          card.style.transform = "translateX(0px) translateZ(100px) scale(1) rotateY(0deg)";
-          card.style.zIndex = "45"; card.style.opacity = "1"; card.style.filter = "brightness(1)"; card.style.pointerEvents = "auto";
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 800;
+        const expanded = sideExpanded && off === 0;
+        card.classList.toggle("is-expanded", expanded);
+        card.style.cursor = expanded ? "zoom-in" : "pointer";
+        delete card.dataset.side;
+        if (expanded) {
+          card.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+          card.style.zIndex = "500"; card.style.opacity = "1"; card.style.filter = "none"; card.style.pointerEvents = "auto";
+        } else if (off === 0) {
+          card.style.transform = "translate3d(0px, -10px, 0px) scaleX(0.76) skewY(22deg)";
+          card.style.zIndex = String(200 - idx); card.style.opacity = "1"; card.style.filter = "none"; card.style.pointerEvents = "auto";
         } else {
           const dir = off > 0 ? 1 : -1;
-          const baseGap = activeW * 0.5 + 86;
-          const step = Math.min(88, Math.max(62, (window.innerWidth || 1280) * 0.066));
-          const tx = dir * (baseGap + (absOff - 1) * step);
-          const tz = -36 - absOff * 18;
-          const ry = -dir * Math.min(82, 74 + (absOff - 1) * 2.5);
-          card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg)`;
-          card.style.zIndex = String(38 - absOff);
-          card.style.opacity = absOff <= 6 ? String(Math.max(0.55, 1 - absOff * 0.075)) : "0";
-          card.style.filter = `brightness(${Math.max(0.80, 1 - absOff * 0.04)})`;
-          card.style.pointerEvents = absOff <= 6 ? "auto" : "none";
+          const dense = state.photos.length > 10;
+          const stepX = dense ? Math.round(Math.min(26, vw * 0.02)) : Math.round(Math.min(46, vw * 0.036));
+          const stepY = Math.round(stepX * 0.62);
+          const gapX = sideExpanded ? Math.round(activeW * 0.52 + 120) : Math.round(Math.min(vw * 0.20, 235));
+          const gapY = sideExpanded ? Math.round(Math.min(vh * 0.20, 145)) : Math.round(gapX * 0.54);
+          const tx = dir * (gapX + (absOff - 1) * stepX);
+          const ty = -dir * (gapY + (absOff - 1) * stepY);
+          card.style.transform = `translate3d(${tx}px, ${ty}px, 0px) scaleX(0.66) skewY(22deg)`;
+          card.style.zIndex = String(200 - idx);
+          card.style.opacity = absOff <= 16 ? (sideExpanded ? "0.42" : String(Math.max(0.55, 1 - absOff * 0.03))) : "0";
+          card.style.filter = sideExpanded ? "blur(1px) brightness(0.92)" : `brightness(${Math.max(0.84, 1 - absOff * 0.015)})`;
+          card.style.pointerEvents = absOff <= 16 ? "auto" : "none";
         }
       } else {
+        card.classList.remove("is-expanded");
+        card.style.cursor = "";
         delete card.dataset.side;
         if (off === 0) {
           card.style.transform = "translateX(0%) translateZ(90px) scale(1) rotateY(0deg)";
@@ -2519,8 +2565,8 @@
   $("menuClearCache").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(TTS_CFG_KEY); sessionStorage.removeItem(TTS_CFG_KEY + "_key"); closeTopPopovers(); toast("已清除本机缓存，刷新即可还原"); });
 
   $("presenterBtn").addEventListener("click", () => { if (isSpeakingNow) { if (autoTourActive) stopAutoTour(); else stopAllSpeech(); } else playAllOnSlide(false); });
-  $("btnPlayerPrev").addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } });
-  $("btnPlayerNext").addEventListener("click", () => { if (currentIdx < state.photos.length - 1) { currentIdx++; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } });
+  $("btnPlayerPrev").addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } });
+  $("btnPlayerNext").addEventListener("click", () => { if (currentIdx < state.photos.length - 1) { currentIdx++; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } });
   $("btnPlayerPlay").addEventListener("click", () => { if (isSpeakingNow) { if (autoTourActive) stopAutoTour(); else stopAllSpeech(); } else playAllOnSlide(false); });
   $("btnPlayerTour").addEventListener("click", startAutoTour);
   $("btnPlayerBrief").addEventListener("click", () => toggleQuickDrawer());
@@ -2529,16 +2575,22 @@
   $("btnCloseDrawer").addEventListener("click", () => toggleQuickDrawer(false));
   $("drawerBackdrop").addEventListener("click", () => toggleQuickDrawer(false));
 
+  $("cfStage").addEventListener("click", (e) => {
+    if (playbackLayout === "side" && sideExpanded && e.target === $("cfStage")) {
+      sideExpanded = false;
+      renderCarousel();
+    }
+  });
   $("cfStage").addEventListener("wheel", (e) => {
     if (playbackLayout === "grid") return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) > 12) {
       e.preventDefault(); if (wheelLock) return;
       const dir = (e.deltaX !== 0 ? e.deltaX : e.deltaY) > 0 ? 1 : -1, next = Math.max(0, Math.min(state.photos.length - 1, currentIdx + dir));
-      if (next !== currentIdx) { wheelLock = true; currentIdx = next; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); setTimeout(() => { wheelLock = false; }, 320); }
+      if (next !== currentIdx) { wheelLock = true; currentIdx = next; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); setTimeout(() => { wheelLock = false; }, 320); }
     }
   }, { passive: false });
   $("cfStage").addEventListener("pointerdown", (e) => { if (playbackLayout === "grid") { swipeStartX = null; return; } swipeStartX = e.clientX; });
-  $("cfStage").addEventListener("pointerup", (e) => { if (playbackLayout === "grid" || swipeStartX === null) return; const dx = e.clientX - swipeStartX; swipeStartX = null; if (Math.abs(dx) > 60) { const next = Math.max(0, Math.min(state.photos.length - 1, currentIdx + (dx < 0 ? 1 : -1))); if (next !== currentIdx) { currentIdx = next; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } } });
+  $("cfStage").addEventListener("pointerup", (e) => { if (playbackLayout === "grid" || swipeStartX === null) return; const dx = e.clientX - swipeStartX; swipeStartX = null; if (Math.abs(dx) > 60) { const next = Math.max(0, Math.min(state.photos.length - 1, currentIdx + (dx < 0 ? 1 : -1))); if (next !== currentIdx) { currentIdx = next; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); renderCarousel(); } } });
 
   $("btnBackCarousel").addEventListener("click", () => switchView("carousel"));
   $("btnPrevSlide").addEventListener("click", () => { if (currentIdx > 0) jumpToPhoto(currentIdx - 1, "focus"); });
@@ -2613,9 +2665,9 @@
     if (e.target.matches("input, textarea, select, [contenteditable='true']")) return;
     const k = e.key.toLowerCase();
     if ((e.metaKey || e.ctrlKey) && k === "z" && currentView === "focus") { e.preventDefault(); $("btnUndoAnn").click(); return; }
-    if (k === "escape") { closeTopPopovers(); if (drawerOpen) toggleQuickDrawer(false); else if (studioMode) exitStudioMode(); else if ($("ttsModal").classList.contains("active")) $("ttsModal").classList.remove("active"); else if ($("noteEditorPop").classList.contains("active")) $("noteEditorPop").classList.remove("active"); else if (openDock) { closeAllSubDocks(); renderFocus(); } else if (document.body.classList.contains("fs-mode")) toggleFullscreen(); return; }
-    if (k === "arrowleft" && currentIdx > 0) { currentIdx--; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
-    if (k === "arrowright" && currentIdx < state.photos.length - 1) { currentIdx++; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
+    if (k === "escape") { closeTopPopovers(); if (currentView === "carousel" && playbackLayout === "side" && sideExpanded) { sideExpanded = false; renderCarousel(); } else if (drawerOpen) toggleQuickDrawer(false); else if (studioMode) exitStudioMode(); else if ($("ttsModal").classList.contains("active")) $("ttsModal").classList.remove("active"); else if ($("noteEditorPop").classList.contains("active")) $("noteEditorPop").classList.remove("active"); else if (openDock) { closeAllSubDocks(); renderFocus(); } else if (document.body.classList.contains("fs-mode")) toggleFullscreen(); return; }
+    if (k === "arrowleft" && currentIdx > 0) { currentIdx--; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
+    if (k === "arrowright" && currentIdx < state.photos.length - 1) { currentIdx++; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
     if (k === " ") { e.preventDefault(); if (isSpeakingNow) { if (autoTourActive) stopAutoTour(); else stopAllSpeech(); } else playAllOnSlide(false); }
     if (currentView === "focus" && ["h", "p", "r", "a", "t", "l", "e"].includes(k)) { const map = { h: "highlighter", p: "pen", r: "rect", a: "arrow", t: "note", l: "laser", e: "eraser" }; if (!studioMode) { openDock = "annot"; imgMode = "processed"; setTool(map[k]); renderFocus(); } }
     if (k === "f") toggleFullscreen();
