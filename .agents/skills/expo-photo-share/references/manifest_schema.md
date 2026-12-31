@@ -39,6 +39,7 @@
 | `topic_id` | string | 否 | 主题文件夹唯一标识（用于 `build_html.py --append-to` 多主题合并时原位更新；留空时按 `folder_name` 自动生成） |
 | `expo_name` | string | 是 | 展会标题，也用于生成 `localStorage` 键名与导出文件名 |
 | `folder_name` | string | 否 | 主题文件夹首页展示名称（如 `示例数据`）；留空时回退至 `expo_name` |
+| `folder_stickers` | string[] | 否 | 可选文件夹正面 2 枚装饰贴纸 ID（留空时按主题关键词自动匹配）；可选值：`stamp-ai`、`stamp-compute`、`stamp-expo`、`stamp-cloud`、`diecut-chip`、`diecut-server`、`diecut-chart`、`diecut-globe` |
 | `expo_date` | string | 否 | 日期字符串，展示在总览统计行 |
 | `updated_at` | string | 否 | 修改时间（`YYYY-MM-DD HH:mm`），打包或本机编辑保存时自动更新 |
 | `location` | string | 否 | 展会地点 |

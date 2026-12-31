@@ -58,6 +58,7 @@ def migrate_legacy_topic(existing: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "id": make_topic_id(existing, fname),
         "folder_name": fname,
+        "folder_stickers": existing.get("folder_stickers") or [],
         "expo_name": existing.get("expo_name", fname),
         "expo_date": existing.get("expo_date", ""),
         "updated_at": existing.get("updated_at") or existing.get("expo_date") or time.strftime("%Y-%m-%d %H:%M"),
@@ -245,6 +246,7 @@ def main() -> None:
     new_topic: Dict[str, Any] = {
         "id": topic_id,
         "folder_name": folder_name,
+        "folder_stickers": manifest.get("folder_stickers") or [],
         "expo_name": manifest.get("expo_name", folder_name),
         "expo_date": manifest.get("expo_date", ""),
         "updated_at": updated_at,
