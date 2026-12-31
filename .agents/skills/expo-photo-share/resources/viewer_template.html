@@ -323,8 +323,8 @@
     color: var(--text-2); border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap;
   }
   .topbar-left .topbar-back-btn { display: none; height: 32px; padding: 0 13px 0 10px; font-size: 12.5px; }
-  body.is-play-view #brandBlock { display: none; }
-  body.is-play-view .topbar-left .topbar-back-btn { display: inline-flex; }
+  body.is-sub-view #brandBlock { display: none; }
+  body.is-sub-view .topbar-left .topbar-back-btn { display: inline-flex; }
   .btn svg { flex-shrink: 0; display: block; }
   .btn:hover { background: var(--surface-hover); color: var(--text); }
   .btn-glass {
@@ -893,8 +893,9 @@
   .stage-back-pill {
     position: absolute; top: 10px; left: 12px; z-index: 20; height: 28px; padding: 0 11px; border-radius: 99px;
     background: var(--dock-bg); border: 1px solid var(--dock-border); backdrop-filter: blur(14px); color: var(--dock-text);
-    font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; opacity: 0.72; transition: opacity 0.16s;
+    font-size: 11.5px; font-weight: 600; display: none; align-items: center; gap: 4px; opacity: 0.72; transition: opacity 0.16s;
   }
+  body.fs-mode .stage-back-pill { display: inline-flex; }
   .stage-back-pill:hover { opacity: 1; }
   .stage-top-tools {
     position: absolute; top: 10px; right: 12px; z-index: 20; display: inline-flex; align-items: center; gap: 2px;
@@ -2322,7 +2323,13 @@
     if (v !== "focus" && studioMode) exitStudioMode();
     if (v === "folders" && isSpeakingNow) stopAllSpeech();
     document.body.classList.toggle("is-folders-view", v === "folders");
-    document.body.classList.toggle("is-play-view", v === "carousel");
+    document.body.classList.toggle("is-sub-view", v !== "folders");
+    const topBack = $("btnBackFromPlay");
+    if (topBack) {
+      topBack.title = v === "overview"
+        ? "返回主题文件夹"
+        : (v === "carousel" ? "返回总览" : (focusReturnView === "overview" ? "返回总览" : "返回播放"));
+    }
     $("viewFolders").classList.toggle("active", v === "folders");
     $("viewCarousel").classList.toggle("active", v === "carousel");
     $("viewFocus").classList.toggle("active", v === "focus");
@@ -3127,7 +3134,7 @@
     if (wasInBody) focusSec.appendChild(panel); panel.classList.remove("quick-drawer", "open");
     const clone = document.documentElement.cloneNode(true);
     clone.querySelectorAll(".open, .active.modal-backdrop, .active.note-editor-pop, .active.sel-popover, .show.toast, .show.pp-node-preview, .active.subtitle-bar").forEach((el) => el.classList.remove("open", "active", "show"));
-    const cb = clone.querySelector("body"); if (cb) cb.classList.remove("fs-mode", "fs-notes-open", "is-folders-view", "is-play-view");
+    const cb = clone.querySelector("body"); if (cb) cb.classList.remove("fs-mode", "fs-notes-open", "is-folders-view", "is-sub-view");
     const payload = serializeState(); payload.export_version = String(Date.now());
     const safeJson = JSON.stringify(payload).replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     const node = clone.querySelector("#expo-data"); if (node) node.textContent = safeJson;
@@ -3167,7 +3174,12 @@
     toast("已切换头像风格：" + next.label);
   });
   $("brandMainTitle").addEventListener("click", () => { if (currentView !== "folders") switchView("folders"); });
-  $("btnBackFromPlay").addEventListener("click", () => switchView("overview"));
+  $("btnBackFromPlay").addEventListener("click", () => {
+    if (currentView === "overview") switchView("folders");
+    else if (currentView === "carousel") switchView("overview");
+    else if (currentView === "focus") switchView(focusReturnView);
+    else switchView("folders");
+  });
   $("folderSearch").addEventListener("input", (e) => { folderQuery = e.target.value; renderFolders(); });
   $("btnClearFolderSearch").addEventListener("click", () => { folderQuery = ""; $("folderSearch").value = ""; renderFolders(); $("folderSearch").focus(); });
   $("ppProgressTrack").addEventListener("mouseleave", hideNodePreview);
