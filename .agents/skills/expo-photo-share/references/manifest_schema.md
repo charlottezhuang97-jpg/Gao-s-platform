@@ -37,7 +37,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---: | :--- |
 | `topic_id` | string | 否 | 主题文件夹唯一标识（用于 `build_html.py --append-to` 多主题合并时原位更新；留空时按 `folder_name` 自动生成） |
-| `topic_cover_image` | string | 推荐 | 总览首卡左侧 **3D 磨砂炫彩玻璃主题封面图**路径（如 `topic_cover.jpg`，1:1 正方形、无文字）；替代领导头像展示 |
+| `topic_cover_image` | string | 推荐 | 总览首卡左侧 **原创 3D 磨砂炫彩玻璃主题立体封面图**路径（如 `topic_cover.jpg`，1:1 正方形、无文字；仅复用材质光影，主体按主题重新雕刻，禁止只换小图标或放领导头像） |
 | `expo_name` | string | 是 | 展会标题，也用于生成 `localStorage` 键名与导出文件名 |
 | `folder_name` | string | 否 | 主题文件夹首页展示名称（如 `示例数据`）；留空时回退至 `expo_name` |
 | `folder_stickers` | string[] | 否 | 可选文件夹正面 2 枚装饰贴纸 ID（留空时按主题关键词自动匹配）；可选值：`stamp-ai`、`stamp-compute`、`stamp-expo`、`stamp-cloud`、`diecut-chip`、`diecut-server`、`diecut-chart`、`diecut-globe` |
