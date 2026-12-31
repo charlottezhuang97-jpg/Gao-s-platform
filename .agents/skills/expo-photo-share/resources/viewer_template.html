@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>展会照片赋能分享</title>
 <style>
-  /* ===== Tech Neon Color Presets (5 Selectable Colors) ===== */
+  /* ===== Tech Neon Color Presets (4 Selectable Colors) ===== */
   :root, [data-tech-color="purple"] {
     --tech-c1: #7c3aed; --tech-c2: #a78bfa; --tech-core: #f3e8ff; --tech-rgb: 167, 139, 250;
   }
@@ -14,9 +14,6 @@
   }
   [data-tech-color="orange"] {
     --tech-c1: #ea580c; --tech-c2: #fb923c; --tech-core: #ffedd5; --tech-rgb: 251, 146, 60;
-  }
-  [data-tech-color="red"] {
-    --tech-c1: #dc2626; --tech-c2: #fb7185; --tech-core: #ffe4e6; --tech-rgb: 251, 113, 133;
   }
   [data-tech-color="green"] {
     --tech-c1: #059669; --tech-c2: #34d399; --tech-core: #d1fae5; --tech-rgb: 52, 211, 153;
@@ -291,22 +288,39 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     color: var(--topbar-text);
   }
+  .topbar-left { display: flex; align-items: center; min-width: 160px; max-width: 44vw; }
+  .topbar-back-btn { display: none; height: 32px; padding: 0 13px 0 10px; font-size: 12.5px; }
+  body.is-play-view #brandBlock { display: none; }
+  body.is-play-view #btnBackFromPlay { display: inline-flex; }
+  body.is-folders-view .seg-nav { display: none; }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-mark {
-    width: 34px; height: 34px; border-radius: 10px; overflow: hidden;
+    position: relative; width: 34px; height: 34px; border-radius: 10px; overflow: hidden; padding: 0;
     background: var(--btn-primary-bg); color: var(--btn-primary-text);
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     border: 1.5px solid rgba(255, 255, 255, 0.55);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    cursor: default; transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
   .brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: none; }
   .brand-mark.has-avatar { background: #fff; }
   .brand-mark.has-avatar img { display: block; }
-  .brand-mark.has-avatar svg { display: none; }
+  .brand-mark.has-avatar .brand-fallback-svg { display: none; }
+  .brand-mark.can-swap { cursor: pointer; }
+  .brand-mark.can-swap:hover { transform: scale(1.05); }
+  .brand-avatar-swap {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, 0.60); color: #ffffff;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    opacity: 0; transition: opacity 0.16s ease;
+  }
+  .brand-mark.can-swap .brand-avatar-swap { display: flex; }
+  .brand-mark.can-swap:hover .brand-avatar-swap,
+  .brand-mark.can-swap:focus-visible .brand-avatar-swap { opacity: 1; }
   .brand-stack { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
   .brand-main {
     font-family: var(--font-display); font-size: 13.5px; font-weight: 800; line-height: 1.2;
-    letter-spacing: 0.01em; color: var(--topbar-text);
+    letter-spacing: 0.01em; color: var(--topbar-text); cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
   }
   .brand-title {
@@ -391,7 +405,7 @@
   .theme-swatches i { width: 13px; height: 13px; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,0.14); }
   .theme-card span { font-size: 12px; font-weight: 700; color: var(--text); }
 
-  /* Tech 5-Color Neon Swatch Bar (ONLY visible under 极光幻影 tech skin!) */
+  /* Tech 4-Color Neon Swatch Bar (ONLY visible under 极光幻影 tech skin!) */
   .tech-color-section {
     margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
     display: none; flex-direction: column; gap: 7px;
@@ -409,24 +423,130 @@
   .tech-orb:hover { border-color: var(--border-strong); color: var(--text); }
   .tech-orb.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 
-  /* Switchable Digital Human Avatar Style */
-  .avatar-style-section {
-    margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
-    display: none; flex-direction: column; gap: 7px;
+  /* ===== VIEW 0: Theme Folder Library ===== */
+  .folders-view { flex-direction: column; overflow-y: auto; padding: 26px 28px 56px; }
+  .folders-wrap {
+    max-width: 1080px; width: 100%; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 34px;
   }
-  .avatar-style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .avatar-opt {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 5px 8px; border-radius: 10px; border: 1.5px solid var(--border);
-    background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text-2);
-    transition: all 0.14s ease; text-align: left;
+  .folders-search-bar {
+    max-width: 480px; width: 100%; height: 42px; padding: 0 14px;
+    border-radius: 999px; background: var(--glass-card);
+    border: 1px solid var(--glass-rim); box-shadow: var(--shadow);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    display: flex; align-items: center; gap: 9px; color: var(--text-3);
+    transition: border-color 0.16s, box-shadow 0.16s;
   }
-  .avatar-opt img {
-    width: 26px; height: 26px; border-radius: 7px; object-fit: cover; object-position: top center;
-    flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.08);
+  .folders-search-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+  .folders-search-bar input {
+    flex: 1; min-width: 0; border: none; background: transparent; outline: none;
+    font-size: 13px; color: var(--text);
   }
-  .avatar-opt:hover { border-color: var(--accent); color: var(--text); }
-  .avatar-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+  .folders-search-bar input::placeholder { color: var(--text-3); }
+  .folders-search-clear {
+    width: 22px; height: 22px; border-radius: 50%; display: none;
+    align-items: center; justify-content: center; font-size: 12px; color: var(--text-3);
+    background: var(--surface-2);
+  }
+  .folders-search-clear.show { display: inline-flex; }
+  .folders-search-clear:hover { color: var(--text); background: var(--surface-hover); }
+  .folders-grid {
+    width: 100%; display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(236px, 260px));
+    justify-content: center; gap: 36px 40px; padding-top: 6px;
+  }
+  .folder-card {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 12px 10px 14px; border-radius: 24px; text-align: center;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .folder-card:hover { transform: translateY(-5px); }
+  .folder-visual { position: relative; width: 214px; height: 162px; }
+  .folder-back-plate {
+    position: absolute; left: 10px; right: 10px; bottom: 4px; height: 124px;
+    border-radius: 20px; background: rgba(226, 232, 240, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.24);
+  }
+  [data-theme="tech"] .folder-back-plate {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(var(--tech-rgb), 0.26);
+    box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  }
+  .folder-photos { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .folder-pic {
+    position: absolute; border-radius: 12px; background: #ffffff; padding: 3.5px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); overflow: hidden;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .folder-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 8.5px; display: block; background: #e2e8f0; }
+  .folder-pic.pic-left { width: 96px; height: 74px; left: 4px; top: 28px; transform: rotate(-14deg); z-index: 1; }
+  .folder-pic.pic-center { width: 118px; height: 86px; left: 50%; top: 4px; transform: translateX(-50%) rotate(-1.5deg); z-index: 2; }
+  .folder-pic.pic-right { width: 98px; height: 74px; right: 4px; top: 24px; transform: rotate(12deg); z-index: 1; }
+  .folder-card:hover .folder-pic.pic-center { transform: translateX(-50%) translateY(-10px) rotate(0deg) scale(1.04); }
+  .folder-card:hover .folder-pic.pic-left { transform: translate(-6px, -6px) rotate(-18deg); }
+  .folder-card:hover .folder-pic.pic-right { transform: translate(6px, -6px) rotate(16deg); }
+  .folder-front {
+    position: absolute; left: 8px; right: 8px; bottom: 0; height: 122px; z-index: 4;
+    clip-path: url(#folderFlapClip); -webkit-clip-path: url(#folderFlapClip);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 246, 250, 0.85) 64%, rgba(235, 239, 245, 0.92) 100%);
+    backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+    transition: background 0.2s ease;
+  }
+  .folder-front::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, transparent 45%, rgba(255, 255, 255, 0.16) 100%);
+  }
+  [data-theme="tech"] .folder-front {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(226, 232, 240, 0.11) 66%, rgba(var(--tech-rgb), 0.18) 100%);
+  }
+  .folder-rim-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+  .folder-caption { display: flex; flex-direction: column; align-items: center; gap: 3px; max-width: 240px; }
+  .folder-title {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.3;
+    color: var(--text); word-break: break-word;
+  }
+  .folder-time { font-size: 12px; font-weight: 500; color: var(--text-3); line-height: 1.3; }
+  .folder-count-pill {
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 5px;
+    padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(148, 163, 184, 0.22); color: #525d6e;
+  }
+  [data-theme="sky"] .folder-title { color: #0f172a; text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65); }
+  [data-theme="sky"] .folder-time { color: #1e3a5f; }
+  [data-theme="sky"] .folder-count-pill {
+    background: rgba(255, 255, 255, 0.66); color: #334155;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+  }
+  [data-theme="nature"] .folder-title { color: #111f16; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85); }
+  [data-theme="nature"] .folder-time { color: #1e3325; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.72); }
+  [data-theme="nature"] .folder-count-pill {
+    background: rgba(241, 245, 242, 0.82); color: #334155;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+  }
+  [data-theme="tech"] .folder-title { color: #f8fafc; }
+  [data-theme="tech"] .folder-time { color: rgba(203, 213, 225, 0.78); }
+  [data-theme="tech"] .folder-count-pill {
+    background: rgba(255, 255, 255, 0.14); color: rgba(226, 232, 240, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .folders-empty {
+    grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+    color: var(--text-2); font-size: 13.5px;
+    background: var(--glass-card); border: 1px solid var(--glass-rim); border-radius: 20px;
+    backdrop-filter: blur(18px);
+  }
+  .ov-back-link {
+    align-self: flex-start; height: 30px; padding: 0 12px 0 9px; border-radius: 99px;
+    background: var(--glass-card); border: 1px solid var(--glass-rim);
+    color: var(--text-2); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+    backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    transition: all 0.16s ease;
+  }
+  .ov-back-link:hover { color: var(--text); transform: translateX(-2px); }
 
   .menu-list { display: flex; flex-direction: column; gap: 2px; }
   .menu-item {
@@ -588,7 +708,7 @@
 
   /* Digital Human Presenter Badge */
   .presenter-btn {
-    position: relative; width: 58px; height: 58px; border-radius: 18px; padding: 2.5px; flex-shrink: 0;
+    position: relative; width: 62px; height: 62px; border-radius: 18px; padding: 2.5px; flex-shrink: 0;
     background: var(--glass-card); border: 1.5px solid var(--glass-rim);
     box-shadow: var(--glass-shadow); backdrop-filter: blur(22px);
     display: none; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
@@ -608,7 +728,7 @@
   .presenter-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
 
   .pill-player {
-    width: min(520px, calc(100% - 270px)); min-width: 300px; height: 58px; padding: 0 14px;
+    width: min(540px, calc(100% - 270px)); min-width: 310px; height: 62px; padding: 0 14px;
     border-radius: 999px;
     background: var(--player-bg);
     border: 1px solid var(--glass-rim);
@@ -617,14 +737,14 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .play-layout-switch {
-    height: 58px; padding: 5px; border-radius: 999px; flex-shrink: 0;
+    height: 62px; padding: 5px; border-radius: 999px; flex-shrink: 0;
     background: var(--player-bg); border: 1px solid var(--glass-rim);
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%);
     display: inline-flex; align-items: center; gap: 3px;
   }
   .play-layout-btn {
-    height: 46px; padding: 0 11px; border-radius: 999px;
+    height: 50px; padding: 0 11px; border-radius: 999px;
     font-size: 12px; font-weight: 600; color: var(--text-2);
     display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -650,15 +770,15 @@
   .pp-play-btn:hover { background: var(--surface-hover); }
 
   .pp-capsule {
-    flex: 1; min-width: 0; height: 42px; padding: 4px 12px 4px 5px;
+    flex: 1; min-width: 0; height: 46px; padding: 3px 12px 12px 5px;
     border-radius: 13px; background: var(--capsule-bg);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    display: flex; align-items: center; gap: 9px; position: relative; overflow: hidden; cursor: pointer;
+    display: flex; align-items: center; gap: 9px; position: relative; overflow: visible; cursor: pointer;
   }
-  .pp-thumb { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #1e293b; }
-  .pp-np-text { flex: 1; min-width: 0; text-align: left; }
-  .pp-np-title { font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pp-np-sub { font-size: 10.5px; color: rgba(226, 232, 240, 0.80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp-thumb { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #1e293b; }
+  .pp-np-text { flex: 1; min-width: 0; overflow: hidden; text-align: left; }
+  .pp-np-title { font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  .pp-np-sub { font-size: 10px; color: rgba(226, 232, 240, 0.80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
 
   .waveform { display: inline-flex; align-items: center; gap: 2.5px; height: 16px; flex-shrink: 0; }
   .waveform i { width: 2.5px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.65); display: block; }
@@ -673,8 +793,61 @@
   .waveform.playing i:nth-child(5) { animation-delay: 0.6s; }
   @keyframes wavePulse { 0%, 100% { height: 4px; } 50% { height: 15px; } }
 
-  .pp-progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,0.18); }
-  .pp-progress-fill { height: 100%; width: 20%; background: #fff; border-radius: 99px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pp-progress-track {
+    position: absolute; left: 10px; right: 10px; bottom: 5px; height: 4px;
+    border-radius: 99px; background: rgba(255, 255, 255, 0.22); cursor: pointer;
+  }
+  .pp-progress-fill {
+    height: 100%; width: 0%; background: #ffffff; border-radius: 99px;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+  }
+  .pp-nodes { position: absolute; inset: 0; }
+  .pp-node {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 16px; height: 16px; padding: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3;
+  }
+  .pp-node::after {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.54); border: 1.5px solid rgba(15, 23, 42, 0.44);
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .pp-node.is-passed::after { background: rgba(255, 255, 255, 0.92); }
+  .pp-node.is-current::after {
+    width: 9px; height: 9px; background: #ffffff;
+    border-color: var(--accent-solid);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32);
+  }
+  .pp-node:hover::after, .pp-node:focus-visible::after {
+    transform: scale(1.38); background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.34);
+  }
+  .pp-node-preview {
+    position: fixed; z-index: 110; width: 214px; padding: 7px;
+    border-radius: 14px; background: var(--surface-solid); color: var(--text);
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(26px) saturate(185%); -webkit-backdrop-filter: blur(26px) saturate(185%);
+    pointer-events: none; opacity: 0; transform: translate(-50%, 6px) scale(0.96);
+    transition: opacity 0.15s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pp-node-preview.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .pp-node-preview::after {
+    content: ""; position: absolute; left: var(--caret-x, 50%); bottom: -6px;
+    width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg);
+    background: var(--surface-solid); border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+  }
+  .pp-node-preview-img-wrap {
+    position: relative; width: 100%; height: 116px; border-radius: 9px; overflow: hidden;
+    background: var(--media-bg); display: flex; align-items: center; justify-content: center;
+  }
+  .pp-node-preview-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pp-node-preview-idx {
+    position: absolute; left: 6px; top: 6px; padding: 1.5px 7px; border-radius: 99px;
+    background: rgba(15, 23, 42, 0.76); color: #fff; font-size: 10px; font-weight: 700;
+  }
+  .pp-node-preview-meta { padding: 7px 3px 2px; display: flex; flex-direction: column; gap: 2px; }
+  .pp-node-preview-title { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp-node-preview-sub { font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pp-right { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 
   /* Quick Briefing Drawer */
@@ -984,20 +1157,37 @@
   </div>
 </div>
 
+<svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+  <defs>
+    <clipPath id="folderFlapClip" clipPathUnits="objectBoundingBox">
+      <path d="M 0,0.12 C 0,0.03 0.03,0 0.09,0 L 0.31,0 C 0.37,0 0.39,0.04 0.42,0.09 C 0.445,0.13 0.47,0.14 0.53,0.14 L 0.91,0.14 C 0.97,0.14 1,0.18 1,0.26 L 1,0.86 C 1,0.95 0.96,1 0.89,1 L 0.11,1 C 0.04,1 0,0.95 0,0.86 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-mark" id="brandMark" aria-hidden="true">
-      <img id="brandAvatarImg" alt="高老师头像">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><path d="M7 13l3-3 3 2 4-4"/></svg>
+  <div class="topbar-left">
+    <div class="brand" id="brandBlock">
+      <button type="button" class="brand-mark" id="brandMark" title="高老师头像">
+        <img id="brandAvatarImg" alt="高老师头像">
+        <svg class="brand-fallback-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><path d="M7 13l3-3 3 2 4-4"/></svg>
+        <span class="brand-avatar-swap" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+        </span>
+      </button>
+      <div class="brand-stack">
+        <div class="brand-main" id="brandMainTitle" title="点击返回主题文件夹">高老师的阶梯教室</div>
+        <div class="brand-title" id="brandTitle" title="双击修改本次分享主题">展会照片赋能分享</div>
+      </div>
     </div>
-    <div class="brand-stack">
-      <div class="brand-main" id="brandMainTitle">高老师的阶梯教室</div>
-      <div class="brand-title" id="brandTitle" title="双击修改本次分享主题">展会照片赋能分享</div>
-    </div>
+    <button type="button" class="btn btn-glass topbar-back-btn" id="btnBackFromPlay" title="返回总览">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>返回</span>
+    </button>
   </div>
 
   <nav class="seg-nav" aria-label="视图切换">
-    <button class="seg-nav-btn active" data-view="overview">总览</button>
+    <button class="seg-nav-btn" data-view="overview">总览</button>
     <button class="seg-nav-btn" data-view="carousel">播放</button>
     <button class="seg-nav-btn" data-view="focus">精讲</button>
   </nav>
@@ -1023,7 +1213,7 @@
     </button>
     <button class="btn btn-icon btn-glass" id="btnMoreMenu" title="更多功能">⋯</button>
 
-    <!-- 4 Skins + 5 Tech Neon Colors Popover -->
+    <!-- 4 Skins + 4 Tech Neon Colors Popover -->
     <div class="popover" id="themePopover" style="right:42px;">
       <div class="theme-grid">
         <button class="theme-card" data-theme-pick="sky">
@@ -1049,13 +1239,8 @@
           <button class="tech-orb" data-tech-pick="blue" title="炫彩蓝"><i style="background:#38bdf8;color:#38bdf8"></i>蓝</button>
           <button class="tech-orb" data-tech-pick="purple" title="炫彩紫"><i style="background:#a78bfa;color:#a78bfa"></i>紫</button>
           <button class="tech-orb" data-tech-pick="orange" title="炫彩橙"><i style="background:#fb923c;color:#fb923c"></i>橙</button>
-          <button class="tech-orb" data-tech-pick="red" title="炫彩红"><i style="background:#fb7185;color:#fb7185"></i>红</button>
           <button class="tech-orb" data-tech-pick="green" title="炫彩绿"><i style="background:#34d399;color:#34d399"></i>绿</button>
         </div>
-      </div>
-      <div class="avatar-style-section" id="avatarStyleRow" style="display:none;">
-        <div class="tech-color-label"><span>数字人头像风格</span><span>点按即切换</span></div>
-        <div class="avatar-style-grid" id="avatarStyleGrid"></div>
       </div>
     </div>
 
@@ -1072,7 +1257,19 @@
 </header>
 
 <main class="main">
-  <!-- VIEW 1 (DEFAULT): High Screen-Ratio 3D Coverflow -->
+  <!-- VIEW 0 (LANDING): Frosted Glass Theme Folder Library -->
+  <section class="view folders-view active" id="viewFolders">
+    <div class="folders-wrap">
+      <div class="folders-search-bar" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="folderSearch" placeholder="搜索展会主题、时间或照片关键词..." autocomplete="off">
+        <button type="button" class="folders-search-clear" id="btnClearFolderSearch" title="清空搜索">✕</button>
+      </div>
+      <div class="folders-grid" id="foldersGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: High Screen-Ratio 3D Coverflow -->
   <section class="view carousel-view" id="viewCarousel">
     <div class="cf-stage" id="cfStage"></div>
 
@@ -1108,7 +1305,10 @@
             </div>
             <div class="waveform" id="npWave"><i></i><i></i><i></i><i></i><i></i></div>
             <span style="color:rgba(255,255,255,0.62);font-size:14px;padding-left:2px;">⋯</span>
-            <div class="pp-progress-track"><div class="pp-progress-fill" id="ppProgressFill"></div></div>
+            <div class="pp-progress-track" id="ppProgressTrack" title="悬浮节点预览图片，点击跳转">
+              <div class="pp-progress-fill" id="ppProgressFill"></div>
+              <div class="pp-nodes" id="ppNodes"></div>
+            </div>
           </div>
 
           <div class="pp-right">
@@ -1292,8 +1492,12 @@
   </section>
 
   <!-- VIEW 3: Unified Overview -->
-  <section class="view overview-view active" id="viewOverview">
+  <section class="view overview-view" id="viewOverview">
     <div class="ov-wrap">
+      <button type="button" class="ov-back-link" id="btnBackToFolders" title="返回主题文件夹">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>全部主题</span>
+      </button>
       <div class="ov-hero">
         <div class="ov-hero-left">
           <img class="ov-presenter" id="ovPresenter" alt="领导数字人">
@@ -1304,7 +1508,10 @@
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-          <button class="btn btn-primary" id="btnPlayIntro" style="height:36px;padding:0 16px;">听 30 秒整场速览</button>
+          <button class="btn btn-primary" id="btnEnterPresentation" style="height:38px;padding:0 18px;font-size:13px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>进入演讲模式</span>
+          </button>
           <div id="introAudioPlayerWrap"></div>
         </div>
       </div>
@@ -1395,6 +1602,17 @@
   </div>
 </div>
 
+<div class="pp-node-preview" id="ppNodePreview" aria-hidden="true">
+  <div class="pp-node-preview-img-wrap">
+    <img id="ppNodePreviewImg" alt="">
+    <span class="pp-node-preview-idx" id="ppNodePreviewIdx"></span>
+  </div>
+  <div class="pp-node-preview-meta">
+    <div class="pp-node-preview-title" id="ppNodePreviewTitle"></div>
+    <div class="pp-node-preview-sub" id="ppNodePreviewSub"></div>
+  </div>
+</div>
+
 <div class="brush-cursor" id="brushCursor"></div>
 <div class="toast" id="toast"></div>
 
@@ -1421,7 +1639,8 @@
     }
   } catch (e) {}
 
-  let currentView = "overview";
+  let currentView = "folders";
+  let folderQuery = "";
   let playbackLayout = ["front", "side", "grid"].includes(state.playback_layout) ? state.playback_layout : "front";
   let sideExpanded = false;
   let currentPanelTab = "points";
@@ -1487,15 +1706,22 @@
     toast._t = setTimeout(() => el.classList.remove("show"), ms);
   }
 
+  function formatTimestamp(ts) {
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
   function saveState() {
     state.export_version = String(Math.max(Date.now(), Number(state.export_version || 0) + 1));
+    state.updated_at = formatTimestamp(Date.now());
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     catch (e) { toast("提示：内容较大，请点击右上角「导出分享」保存到本地", 3400); }
   }
 
   function applyTheme(t, techColor) {
     const allowedThemes = ["sky", "nature", "pixel", "tech"];
-    const allowedColors = ["blue", "purple", "orange", "red", "green"];
+    const allowedColors = ["blue", "purple", "orange", "green"];
     const name = allowedThemes.includes(t) ? t : "sky";
     const tColor = allowedColors.includes(techColor) ? techColor : (allowedColors.includes(state.tech_color) ? state.tech_color : "purple");
     document.documentElement.dataset.theme = name;
@@ -1578,36 +1804,12 @@
 
   function syncPresenterAvatar() {
     const list = Array.isArray(state.presenter_avatars) ? state.presenter_avatars : [];
-    const row = $("avatarStyleRow"), grid = $("avatarStyleGrid");
+    let activeLabel = "";
     if (list.length) {
       const active = list.find((a) => a.id === state.avatar_style) || list[0];
       state.avatar_style = active.id;
       state.presenter_avatar = active.data_url;
-      if (row && grid && list.length > 1) {
-        row.style.display = "flex";
-        grid.innerHTML = list.map((a) => `
-          <button class="avatar-opt ${a.id === active.id ? "active" : ""}" data-avatar-pick="${escapeHtml(a.id)}" type="button">
-            <img src="${a.data_url}" alt="${escapeHtml(a.label)}">
-            <span>${escapeHtml(a.label)}</span>
-          </button>
-        `).join("");
-        grid.querySelectorAll("[data-avatar-pick]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const next = list.find((a) => a.id === btn.dataset.avatarPick);
-            if (!next) return;
-            state.avatar_style = next.id;
-            state.presenter_avatar = next.data_url;
-            syncPresenterAvatar();
-            saveState();
-            toast("已切换数字人风格：" + next.label);
-          });
-        });
-      } else if (row) {
-        row.style.display = "none";
-      }
-    } else if (row) {
-      row.style.display = "none";
+      activeLabel = active.label || active.id;
     }
     const url = state.presenter_avatar || "";
     const pBtn = $("presenterBtn"), pImg = $("presenterImg"), sAv = $("subtitleAvatar"), oAv = $("ovPresenter");
@@ -1623,6 +1825,12 @@
       sAv.classList.remove("has-avatar");
       oAv.classList.remove("has-avatar");
       if (bMark) bMark.classList.remove("has-avatar");
+    }
+    if (bMark) {
+      const canSwap = list.length > 1;
+      bMark.classList.toggle("can-swap", canSwap);
+      bMark.title = canSwap ? `点击切换头像风格（当前：${activeLabel}）` : "高老师头像";
+      bMark.setAttribute("aria-label", bMark.title);
     }
   }
 
@@ -1689,18 +1897,123 @@
     if (currentView === "carousel") renderCarousel();
   }
 
+  function hideNodePreview() {
+    const pv = $("ppNodePreview");
+    if (pv) pv.classList.remove("show");
+  }
+
+  function showNodePreview(idx, anchorEl) {
+    const p = state.photos[idx];
+    const pv = $("ppNodePreview");
+    if (!p || !pv || !anchorEl) return;
+    $("ppNodePreviewImg").src = p.thumb_image || p.processed_image;
+    $("ppNodePreviewIdx").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(state.photos.length).padStart(2, "0")} · ${p.category || ""}`;
+    $("ppNodePreviewTitle").textContent = p.title || "";
+    $("ppNodePreviewSub").textContent = (p.takeaways && p.takeaways[0]) || p.booth_or_speaker || "";
+    pv.classList.add("show");
+    const rect = anchorEl.getBoundingClientRect();
+    const pw = pv.offsetWidth || 214;
+    const ph = pv.offsetHeight || 170;
+    const halfW = pw / 2;
+    const cx = rect.left + rect.width / 2;
+    const left = Math.max(halfW + 12, Math.min((window.innerWidth || 1280) - halfW - 12, cx));
+    const top = Math.max(12, rect.top - ph - 12);
+    pv.style.left = `${left}px`;
+    pv.style.top = `${top}px`;
+    pv.style.setProperty("--caret-x", `${Math.max(16, Math.min(pw - 16, halfW + (cx - left)))}px`);
+  }
+
+  function buildProgressNodes() {
+    const wrap = $("ppNodes");
+    if (!wrap) return;
+    const n = state.photos.length;
+    wrap.innerHTML = state.photos.map((p, i) => {
+      const pct = n > 1 ? (i / (n - 1)) * 100 : 50;
+      return `<button type="button" class="pp-node" data-node-idx="${i}" style="left:${pct}%" aria-label="第 ${i + 1} 张：${escapeHtml(p.title)}"></button>`;
+    }).join("");
+    wrap.querySelectorAll(".pp-node").forEach((btn) => {
+      const idx = Number(btn.dataset.nodeIdx);
+      btn.addEventListener("mouseenter", () => showNodePreview(idx, btn));
+      btn.addEventListener("focus", () => showNodePreview(idx, btn));
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hideNodePreview();
+        if (idx !== currentIdx) {
+          currentIdx = idx;
+          sideExpanded = false;
+          if (isSpeakingNow) stopAllSpeech();
+          renderCarousel();
+        }
+      });
+    });
+  }
+
+  function renderFolders() {
+    const grid = $("foldersGrid");
+    if (!grid) return;
+    const q = folderQuery.trim().toLowerCase();
+    const clearBtn = $("btnClearFolderSearch");
+    if (clearBtn) clearBtn.classList.toggle("show", !!folderQuery.trim());
+    const photos = state.photos || [];
+    const folderName = (state.folder_name || "").trim() || state.expo_name || "示例数据";
+    const modifiedTime = state.updated_at || state.expo_date || formatTimestamp(Date.now());
+    const haystack = [
+      folderName, state.expo_name, state.summary_headline, state.location, modifiedTime,
+      photos.map((p) => [p.title, p.category, (p.tags || []).join(" "), (p.takeaways || []).join(" "), p.ocr_text].join(" ")).join(" "),
+    ].join(" ").toLowerCase();
+    if (q && !haystack.includes(q)) {
+      grid.innerHTML = `<div class="folders-empty">没有找到与「${escapeHtml(folderQuery.trim())}」匹配的展会主题文件夹。</div>`;
+      return;
+    }
+    const pCenter = photos[0];
+    const pLeft = photos[1];
+    const pRight = photos[2];
+    const picsHtml = [
+      pLeft ? `<div class="folder-pic pic-left"><img src="${pLeft.thumb_image || pLeft.processed_image}" alt=""></div>` : "",
+      pCenter ? `<div class="folder-pic pic-center"><img src="${pCenter.thumb_image || pCenter.processed_image}" alt="${escapeHtml(pCenter.title)}"></div>` : "",
+      pRight ? `<div class="folder-pic pic-right"><img src="${pRight.thumb_image || pRight.processed_image}" alt=""></div>` : "",
+    ].join("");
+    grid.innerHTML = `
+      <button type="button" class="folder-card" id="openMainFolder" title="打开「${escapeHtml(folderName)}」总览">
+        <div class="folder-visual">
+          <div class="folder-back-plate"></div>
+          <div class="folder-photos">${picsHtml}</div>
+          <div class="folder-front">
+            <svg class="folder-rim-svg" viewBox="0 0 200 122" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 1,15 C 1,4 6,1 18,1 L 62,1 C 74,1 78,5 84,11 C 89,16 94,17 106,17 L 182,17 C 194,17 199,22 199,32 L 199,105 C 199,116 192,121 178,121 L 22,121 C 8,121 1,116 1,105 Z" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.4"/>
+              <line x1="16" y1="103" x2="184" y2="103" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+              <line x1="16" y1="111" x2="184" y2="111" stroke="rgba(255,255,255,0.52)" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+        <div class="folder-caption">
+          <div class="folder-title">${escapeHtml(folderName)}</div>
+          <div class="folder-time">${escapeHtml(modifiedTime)}</div>
+          <div class="folder-count-pill">${photos.length} 张展会照片</div>
+        </div>
+      </button>
+    `;
+    const btn = $("openMainFolder");
+    if (btn) btn.addEventListener("click", () => switchView("overview"));
+  }
+
   function switchView(v) {
     if (v === "shelf") { v = "carousel"; playbackLayout = "side"; state.playback_layout = "side"; }
-    currentView = v; closeTopPopovers();
+    currentView = v; closeTopPopovers(); hideNodePreview();
     if (v !== "focus" && studioMode) exitStudioMode();
+    if (v === "folders" && isSpeakingNow) stopAllSpeech();
+    document.body.classList.toggle("is-folders-view", v === "folders");
+    document.body.classList.toggle("is-play-view", v === "carousel");
     document.querySelectorAll(".seg-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    $("viewFolders").classList.toggle("active", v === "folders");
     $("viewCarousel").classList.toggle("active", v === "carousel");
     $("viewFocus").classList.toggle("active", v === "focus");
     $("viewOverview").classList.toggle("active", v === "overview");
     $("cfStage").classList.toggle("is-shelf", v === "carousel" && playbackLayout === "side");
     $("cfStage").classList.toggle("is-grid", v === "carousel" && playbackLayout === "grid");
     syncBriefPanelMount();
-    if (v === "carousel") renderCarousel();
+    if (v === "folders") renderFolders();
+    else if (v === "carousel") renderCarousel();
     else if (v === "focus") renderFocus();
     else renderOverview();
   }
@@ -1906,7 +2219,17 @@
     $("npSub").textContent = isSpeakingNow && currentSegLabel
       ? `正在讲解 · ${currentSegLabel}`
       : `${currentIdx + 1} / ${state.photos.length} · ${(p.voice_segments || []).length} 段语音讲解`;
-    $("ppProgressFill").style.width = `${((currentIdx + 1) / Math.max(1, state.photos.length)) * 100}%`;
+    const totalP = state.photos.length;
+    const progressPct = totalP > 1 ? (currentIdx / (totalP - 1)) * 100 : 100;
+    $("ppProgressFill").style.width = `${progressPct}%`;
+    if ($("ppNodes")) {
+      if ($("ppNodes").children.length !== totalP) buildProgressNodes();
+      $("ppNodes").querySelectorAll(".pp-node").forEach((node) => {
+        const i = Number(node.dataset.nodeIdx);
+        node.classList.toggle("is-current", i === currentIdx);
+        node.classList.toggle("is-passed", i < currentIdx);
+      });
+    }
     const cap = $("cfCaption");
     if (isGrid && activeCard && activeCard.scrollIntoView) {
       try { activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
@@ -2483,9 +2806,9 @@
     const panel = $("briefPanel"), focusSec = $("viewFocus"), wasInBody = panel.parentElement === document.body;
     if (wasInBody) focusSec.appendChild(panel); panel.classList.remove("quick-drawer", "open");
     const clone = document.documentElement.cloneNode(true);
-    clone.querySelectorAll(".open, .active.modal-backdrop, .active.note-editor-pop, .active.sel-popover, .show.toast, .active.subtitle-bar").forEach((el) => el.classList.remove("open", "active", "show"));
-    const cb = clone.querySelector("body"); if (cb) cb.classList.remove("fs-mode", "fs-notes-open");
-    const payload = JSON.parse(JSON.stringify(state)); payload.export_version = String(Date.now());
+    clone.querySelectorAll(".open, .active.modal-backdrop, .active.note-editor-pop, .active.sel-popover, .show.toast, .show.pp-node-preview, .active.subtitle-bar").forEach((el) => el.classList.remove("open", "active", "show"));
+    const cb = clone.querySelector("body"); if (cb) cb.classList.remove("fs-mode", "fs-notes-open", "is-folders-view", "is-play-view");
+    const payload = JSON.parse(JSON.stringify(state)); payload.export_version = String(Date.now()); payload.updated_at = formatTimestamp(Date.now());
     const safeJson = JSON.stringify(payload).replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     const node = clone.querySelector("#expo-data"); if (node) node.textContent = safeJson;
     if (wasInBody) syncBriefPanelMount();
@@ -2512,6 +2835,38 @@
   // ===== Event Wiring =====
   document.querySelectorAll(".seg-nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
   document.querySelectorAll("[data-play-layout]").forEach((b) => b.addEventListener("click", () => setPlaybackLayout(b.dataset.playLayout)));
+  $("brandMark").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const list = Array.isArray(state.presenter_avatars) ? state.presenter_avatars : [];
+    if (list.length <= 1) return;
+    const curIdx = list.findIndex((a) => a.id === state.avatar_style);
+    const next = list[(curIdx + 1) % list.length];
+    state.avatar_style = next.id;
+    state.presenter_avatar = next.data_url;
+    syncPresenterAvatar();
+    saveState();
+    toast("已切换头像风格：" + next.label);
+  });
+  $("brandMainTitle").addEventListener("click", () => { if (currentView !== "folders") switchView("folders"); });
+  $("btnBackFromPlay").addEventListener("click", () => switchView("overview"));
+  $("btnBackToFolders").addEventListener("click", () => switchView("folders"));
+  $("folderSearch").addEventListener("input", (e) => { folderQuery = e.target.value; renderFolders(); });
+  $("btnClearFolderSearch").addEventListener("click", () => { folderQuery = ""; $("folderSearch").value = ""; renderFolders(); $("folderSearch").focus(); });
+  $("ppProgressTrack").addEventListener("mouseleave", hideNodePreview);
+  $("ppProgressTrack").addEventListener("focusout", (e) => { if (!e.relatedTarget || !e.relatedTarget.closest(".pp-progress-track")) hideNodePreview(); });
+  $("ppProgressTrack").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (e.target.closest(".pp-node")) return;
+    const rect = $("ppProgressTrack").getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+    const next = Math.round(ratio * Math.max(0, state.photos.length - 1));
+    if (next !== currentIdx) {
+      currentIdx = next;
+      sideExpanded = false;
+      if (isSpeakingNow) stopAllSpeech();
+      renderCarousel();
+    }
+  });
 
   // Double-click topbar title to rename inline
   (() => {
@@ -2547,9 +2902,10 @@
       if (next) {
         state.expo_name = next;
         titleEl.textContent = next;
-        document.title = next;
+        document.title = (state.brand_name || "高老师的阶梯教室") + " · " + next;
         if ($("ovTitle")) $("ovTitle").textContent = next;
         saveState();
+        if (currentView === "folders") renderFolders();
         toast("✓ 标题已更新");
       } else {
         titleEl.textContent = state.expo_name || "展会照片赋能分享";
@@ -2651,7 +3007,7 @@
   $("ocrSearchInput").addEventListener("input", (e) => { ocrQuery = e.target.value; $("ocrBox").innerHTML = highlightText(currentPhoto().ocr_text || "", ocrQuery); });
   $("btnCopyOcr").addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(currentPhoto().ocr_text || "").then(() => toast("✓ 已复制原文")); });
   $("ovSearch").addEventListener("input", (e) => { ovQuery = e.target.value; renderOverview(); });
-  $("btnPlayIntro").addEventListener("click", async () => { stopAllSpeech(); const token = activeSpeechToken; showSubtitle(state.intro_narration || ""); if (state.intro_audio_url) await playDataUrlPromise(state.intro_audio_url, token); else await speakBrowserPromise(state.intro_narration || "", token); if (token === activeSpeechToken) hideSubtitle(); });
+  $("btnEnterPresentation").addEventListener("click", () => switchView("carousel"));
   $("btnNoteCancel").addEventListener("click", () => { $("noteEditorPop").classList.remove("active"); pendingNotePos = null; });
   $("btnNoteSave").addEventListener("click", () => { const txt = $("noteEditorText").value.trim(); if (!txt || !pendingNotePos) { $("noteEditorPop").classList.remove("active"); return; } const p = currentPhoto(); p.annotations = p.annotations || []; p.annotations.push({ id: "note_" + Date.now(), type: "note", color: activeColor === "#facc15" ? "#ef4444" : activeColor, x: pendingNotePos.x, y: pendingNotePos.y, text: txt }); saveState(); $("noteEditorPop").classList.remove("active"); pendingNotePos = null; renderPins(); renderNotesList(); });
   document.addEventListener("mouseup", (e) => { const sel = window.getSelection(), txt = sel ? sel.toString().trim() : ""; if (txt.length >= 2 && e.target.closest("#briefPanel")) { selectedTextCache = txt; const pop = $("selPopover"); pop.style.left = Math.min(window.innerWidth - 230, Math.max(12, e.clientX - 60)) + "px"; pop.style.top = Math.max(12, e.clientY - 46) + "px"; pop.classList.add("active"); } else if (!e.target.closest("#selPopover")) $("selPopover").classList.remove("active"); });
@@ -2677,7 +3033,8 @@
     if (e.target.matches("input, textarea, select, [contenteditable='true']")) return;
     const k = e.key.toLowerCase();
     if ((e.metaKey || e.ctrlKey) && k === "z" && currentView === "focus") { e.preventDefault(); $("btnUndoAnn").click(); return; }
-    if (k === "escape") { closeTopPopovers(); if (currentView === "carousel" && playbackLayout === "side" && sideExpanded) { sideExpanded = false; renderCarousel(); } else if (drawerOpen) toggleQuickDrawer(false); else if (studioMode) exitStudioMode(); else if ($("ttsModal").classList.contains("active")) $("ttsModal").classList.remove("active"); else if ($("noteEditorPop").classList.contains("active")) $("noteEditorPop").classList.remove("active"); else if (openDock) { closeAllSubDocks(); renderFocus(); } else if (document.body.classList.contains("fs-mode")) toggleFullscreen(); return; }
+    if (k === "escape") { closeTopPopovers(); hideNodePreview(); if (currentView === "folders" && folderQuery) { folderQuery = ""; $("folderSearch").value = ""; renderFolders(); } else if (currentView === "carousel" && playbackLayout === "side" && sideExpanded) { sideExpanded = false; renderCarousel(); } else if (drawerOpen) toggleQuickDrawer(false); else if (studioMode) exitStudioMode(); else if ($("ttsModal").classList.contains("active")) $("ttsModal").classList.remove("active"); else if ($("noteEditorPop").classList.contains("active")) $("noteEditorPop").classList.remove("active"); else if (openDock) { closeAllSubDocks(); renderFocus(); } else if (document.body.classList.contains("fs-mode")) toggleFullscreen(); return; }
+    if (currentView === "folders") return;
     if (k === "arrowleft" && currentIdx > 0) { currentIdx--; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
     if (k === "arrowright" && currentIdx < state.photos.length - 1) { currentIdx++; sideExpanded = false; if (isSpeakingNow) stopAllSpeech(); if (currentView === "carousel") renderCarousel(); else if (currentView === "focus") renderFocus(); }
     if (k === " ") { e.preventDefault(); if (isSpeakingNow) { if (autoTourActive) stopAutoTour(); else stopAllSpeech(); } else playAllOnSlide(false); }
@@ -2692,7 +3049,8 @@
 
   renderHeader();
   buildCarouselCards();
-  switchView("overview");
+  buildProgressNodes();
+  switchView("folders");
 })();
 </script>
 </body>

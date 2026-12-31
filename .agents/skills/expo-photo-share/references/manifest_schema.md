@@ -7,7 +7,9 @@
 ```json
 {
   "expo_name": "2026 工业 AI 与智能制造峰会",
+  "folder_name": "示例数据",
   "expo_date": "2026-12-28",
+  "updated_at": "2026-12-31 15:20",
   "location": "上海国家会展中心",
   "collector": "产品与市场部参会小组",
   "default_theme": "sky",
@@ -35,14 +37,16 @@
 | 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---: | :--- |
 | `expo_name` | string | 是 | 展会标题，也用于生成 `localStorage` 键名与导出文件名 |
-| `expo_date` | string | 否 | 日期字符串，展示在顶栏徽章 |
+| `folder_name` | string | 否 | 主题文件夹首页展示名称（如 `示例数据`）；留空时回退至 `expo_name` |
+| `expo_date` | string | 否 | 日期字符串，展示在总览统计行 |
+| `updated_at` | string | 否 | 修改时间（`YYYY-MM-DD HH:mm`），打包或本机编辑保存时自动更新 |
 | `location` | string | 否 | 展会地点 |
 | `collector` | string | 否 | 采集人/团队 |
 | `default_theme` | string | 否 | 初始皮肤：`sky`（晴空流云，默认）/ `nature`（自然风光）/ `pixel`（点阵浮光）/ `tech`（极光幻影） |
-| `default_tech_color` | string | 否 | 极光幻影炫彩配色：`blue` / `purple`（默认）/ `orange` / `red` / `green` |
+| `default_tech_color` | string | 否 | 极光幻影炫彩配色：`blue` / `purple`（默认）/ `orange` / `green` |
 | `presenter_avatar` | string | 否 | 可选默认数字人讲解形象图片路径（或 data URL），打包时自动缩放内嵌 |
 | `default_avatar_style` | string | 否 | 当配置了多款头像 `presenter_avatars` 时的默认样式 ID |
-| `presenter_avatars` | object[] | 否 | 可选多款数字人头像列表 `[{ "id", "label", "path" }]`，在「风格」弹窗内支持一键切换 |
+| `presenter_avatars` | object[] | 否 | 可选多款数字人头像列表 `[{ "id", "label", "path" }]`，悬浮点击左上角头像即可一键切换 |
 | `summary_headline` | string | 否 | 总览页一句话核心结论 |
 | `intro_narration` | string | 否 | 整场开场语音讲解稿 |
 | `categories` | string[] | 否 | 分类列表（缺失时自动从 `photos` 汇总） |
