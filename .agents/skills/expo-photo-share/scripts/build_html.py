@@ -277,6 +277,7 @@ def main() -> None:
                 sys.exit(f"ERROR: Could not extract #expo-data JSON from --append-to file: {append_path}")
 
     topics_list: List[Dict[str, Any]] = []
+    archive_action = "created"
     if existing_payload:
         if isinstance(existing_payload.get("topics"), list) and existing_payload["topics"]:
             topics_list = list(existing_payload["topics"])
@@ -289,8 +290,11 @@ def main() -> None:
                 topics_list[i] = new_topic
                 replaced = True
                 break
-        if not replaced:
+        if replaced:
+            archive_action = "updated"
+        else:
             topics_list.append(new_topic)
+            archive_action = "appended"
     else:
         topics_list = [new_topic]
 
@@ -298,6 +302,7 @@ def main() -> None:
     payload = {
         "schema_version": 4,
         "export_version": str(int(time.time() * 1000)),
+        "archive_file": output_path.name,
         "brand_name": manifest.get("brand_name") or base.get("brand_name") or "高老师的阶梯教室",
         "theme": manifest.get("default_theme") or base.get("theme") or "sky",
         "tech_color": manifest.get("default_tech_color") or base.get("tech_color") or "purple",
@@ -321,9 +326,11 @@ def main() -> None:
 
     size_bytes = output_path.stat().st_size
     size_str = f"{size_bytes / (1024 * 1024):.2f} MB" if size_bytes >= 1024 * 1024 else f"{size_bytes / 1024:.1f} KB"
+    all_folders = [t.get("folder_name") or t.get("expo_name") or t.get("id") for t in topics_list]
     print(f"Built standalone HTML: {output_path} ({size_str})")
+    print(f"  Archive action: {archive_action} | Folders ({len(topics_list)}): {all_folders}")
     print(
-        f"  Topics: {len(topics_list)} | Current topic: {folder_name} ({topic_id}) | "
+        f"  Current topic: {folder_name} ({topic_id}) | "
         f"Photos: {len(photos_out)} | Rectified: {rectified_count} | "
         f"Heads removed: {heads_removed_count} | Redesigned: {redesigned_count} | "
         f"Voice segments: {voice_segment_count} | Embedded audio clips: {embedded_audio_count}"
